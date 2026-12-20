@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "942398178562",
+    "project_id": "bernovich-cosm",
+    "storage_bucket": "bernovich-cosm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:942398178562:android:324389b8c392ee7ff52e1b",
+        "android_client_info": {
+          "package_name": "bernovich.cosmetics.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAThFymI7nbN1aGdl3dNVXdruwRShSF2J8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
