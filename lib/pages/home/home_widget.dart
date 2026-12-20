@@ -18,6 +18,7 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'home_model.dart';
+import '/shared/index.dart';
 export 'home_model.dart';
 
 class HomeWidget extends StatefulWidget {
@@ -221,11 +222,14 @@ class _HomeWidgetState extends State<HomeWidget> {
                         mainAxisSize: MainAxisSize.max,
                         children: [
                           FutureBuilder<List<BannersRow>>(
-                            future: BannersTable().queryRows(
+                            future: AppQueryCache.instance.getOrFetch('banners_ordered', () => BannersTable().queryRows(
                               queryFn: (q) => q.order('id', ascending: true),
-                            ),
+                            )),
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -233,7 +237,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),
@@ -263,6 +267,12 @@ class _HomeWidgetState extends State<HomeWidget> {
                                     ),
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
@@ -271,7 +281,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Color(0x00F9CAC6),
+                                                Color(0xFFCD8882),
                                               ),
                                             ),
                                           ),
@@ -908,6 +918,12 @@ class _HomeWidgetState extends State<HomeWidget> {
                                                 ),
                                                 builder: (context, snapshot) {
                                                   // Customize what your widget looks like when it's loading.
+                                                  if (snapshot.hasError) {
+                                                    return const AppErrorView();
+                                                  }
+                                                  if (snapshot.hasError) {
+                                                    return const AppErrorView();
+                                                  }
                                                   if (!snapshot.hasData) {
                                                     return Center(
                                                       child: SizedBox(
@@ -918,7 +934,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                                                           valueColor:
                                                               AlwaysStoppedAnimation<
                                                                   Color>(
-                                                            Color(0x00F9CAC6),
+                                                            Color(0xFFCD8882),
                                                           ),
                                                         ),
                                                       ),

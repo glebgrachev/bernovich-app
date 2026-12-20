@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'success_order_model.dart';
+import '/shared/index.dart';
 export 'success_order_model.dart';
 
 class SuccessOrderWidget extends StatefulWidget {
@@ -74,6 +75,9 @@ class _SuccessOrderWidgetState extends State<SuccessOrderWidget> {
                 ),
                 builder: (context, snapshot) {
                   // Customize what your widget looks like when it's loading.
+                  if (snapshot.hasError) {
+                    return const AppErrorView();
+                  }
                   if (!snapshot.hasData) {
                     return Center(
                       child: SizedBox(
@@ -81,7 +85,7 @@ class _SuccessOrderWidgetState extends State<SuccessOrderWidget> {
                         height: 10.0,
                         child: CircularProgressIndicator(
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0x00F9CAC6),
+                            Color(0xFFCD8882),
                           ),
                         ),
                       ),

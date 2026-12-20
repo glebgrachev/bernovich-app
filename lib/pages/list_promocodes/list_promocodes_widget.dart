@@ -28,6 +28,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_promocodes_model.dart';
+import '/shared/index.dart';
 export 'list_promocodes_model.dart';
 
 class ListPromocodesWidget extends StatefulWidget {
@@ -160,11 +161,14 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
         body: SafeArea(
           top: true,
           child: FutureBuilder<List<ConstantsRow>>(
-            future: ConstantsTable().querySingleRow(
+            future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
               queryFn: (q) => q,
-            ),
+            )),
             builder: (context, snapshot) {
               // Customize what your widget looks like when it's loading.
+              if (snapshot.hasError) {
+                return const AppErrorView();
+              }
               if (!snapshot.hasData) {
                 return Center(
                   child: SizedBox(
@@ -172,7 +176,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                     height: 10.0,
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        Color(0x00F9CAC6),
+                        Color(0xFFCD8882),
                       ),
                     ),
                   ),
@@ -196,6 +200,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                   ),
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
+                    if (snapshot.hasError) {
+                      return const AppErrorView();
+                    }
                     if (!snapshot.hasData) {
                       return Center(
                         child: SizedBox(
@@ -203,7 +210,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                           height: 10.0,
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              Color(0x00F9CAC6),
+                              Color(0xFFCD8882),
                             ),
                           ),
                         ),
@@ -494,6 +501,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                         builder: (context,
                                                             snapshot) {
                                                           // Customize what your widget looks like when it's loading.
+                                                          if (snapshot.hasError) {
+                                                            return const AppErrorView();
+                                                          }
                                                           if (!snapshot
                                                               .hasData) {
                                                             return Center(
@@ -505,8 +515,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                   valueColor:
                                                                       AlwaysStoppedAnimation<
                                                                           Color>(
-                                                                    Color(
-                                                                        0x00F9CAC6),
+                                                                    Color(0xFFCD8882),
                                                                   ),
                                                                 ),
                                                               ),
@@ -556,6 +565,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                 builder: (context,
                                                                     snapshot) {
                                                                   // Customize what your widget looks like when it's loading.
+                                                                  if (snapshot.hasError) {
+                                                                    return const AppErrorView();
+                                                                  }
                                                                   if (!snapshot
                                                                       .hasData) {
                                                                     return Center(
@@ -569,7 +581,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                             CircularProgressIndicator(
                                                                           valueColor:
                                                                               AlwaysStoppedAnimation<Color>(
-                                                                            Color(0x00F9CAC6),
+                                                                            Color(0xFFCD8882),
                                                                           ),
                                                                         ),
                                                                       ),
@@ -775,6 +787,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                         builder: (context,
                                                             snapshot) {
                                                           // Customize what your widget looks like when it's loading.
+                                                          if (snapshot.hasError) {
+                                                            return const AppErrorView();
+                                                          }
                                                           if (!snapshot
                                                               .hasData) {
                                                             return Center(
@@ -786,24 +801,12 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                   valueColor:
                                                                       AlwaysStoppedAnimation<
                                                                           Color>(
-                                                                    Color(
-                                                                        0x00F9CAC6),
+                                                                    Color(0xFFCD8882),
                                                                   ),
                                                                 ),
                                                               ),
                                                             );
                                                           }
-                                                          List<UsersWithOrdersRow>
-                                                              containerUsersWithOrdersRowList =
-                                                              snapshot.data!;
-
-                                                          final containerUsersWithOrdersRow =
-                                                              containerUsersWithOrdersRowList
-                                                                      .isNotEmpty
-                                                                  ? containerUsersWithOrdersRowList
-                                                                      .first
-                                                                  : null;
-
                                                           return Container(
                                                             width: MediaQuery
                                                                         .sizeOf(
@@ -837,6 +840,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                 builder: (context,
                                                                     snapshot) {
                                                                   // Customize what your widget looks like when it's loading.
+                                                                  if (snapshot.hasError) {
+                                                                    return const AppErrorView();
+                                                                  }
                                                                   if (!snapshot
                                                                       .hasData) {
                                                                     return Center(
@@ -850,23 +856,12 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                             CircularProgressIndicator(
                                                                           valueColor:
                                                                               AlwaysStoppedAnimation<Color>(
-                                                                            Color(0x00F9CAC6),
+                                                                            Color(0xFFCD8882),
                                                                           ),
                                                                         ),
                                                                       ),
                                                                     );
                                                                   }
-                                                                  List<ConstantsRow>
-                                                                      rowConstantsRowList =
-                                                                      snapshot
-                                                                          .data!;
-
-                                                                  final rowConstantsRow = rowConstantsRowList
-                                                                          .isNotEmpty
-                                                                      ? rowConstantsRowList
-                                                                          .first
-                                                                      : null;
-
                                                                   return Row(
                                                                     mainAxisSize:
                                                                         MainAxisSize
@@ -1676,6 +1671,9 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                             builder: (context,
                                                                 snapshot) {
                                                               // Customize what your widget looks like when it's loading.
+                                                              if (snapshot.hasError) {
+                                                                return const AppErrorView();
+                                                              }
                                                               if (!snapshot
                                                                   .hasData) {
                                                                 return Center(
@@ -1689,8 +1687,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                       valueColor:
                                                                           AlwaysStoppedAnimation<
                                                                               Color>(
-                                                                        Color(
-                                                                            0x00F9CAC6),
+                                                                        Color(0xFFCD8882),
                                                                       ),
                                                                     ),
                                                                   ),
@@ -1818,12 +1815,10 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                           onChanged: (newValue) async {
                                                                                             safeSetState(() => _model.checkboxValue = newValue!);
                                                                                           },
-                                                                                          side: (FlutterFlowTheme.of(context).secondaryText != null)
-                                                                                              ? BorderSide(
-                                                                                                  width: 2,
-                                                                                                  color: FlutterFlowTheme.of(context).secondaryText,
-                                                                                                )
-                                                                                              : null,
+                                                                                          side: BorderSide(
+                                                                                            width: 2,
+                                                                                            color: FlutterFlowTheme.of(context).secondaryText,
+                                                                                          ),
                                                                                           activeColor: FlutterFlowTheme.of(context).secondary,
                                                                                           checkColor: FlutterFlowTheme.of(context).info,
                                                                                         ),
@@ -2032,7 +2027,6 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                             text: 'После оформления подписки PRO все адреса доставки будут удалены. По правилам программы Вы сможете добавить 2 адреса. ',
                                                                                             buttonTxt: 'Продолжить',
                                                                                             action: () async {
-                                                                                              var _shouldSetState = false;
                                                                                               if (!((mainUsersWithOrdersRow?.fullName != null && mainUsersWithOrdersRow?.fullName != '') && (mainUsersWithOrdersRow?.phone != null && mainUsersWithOrdersRow?.phone != ''))) {
                                                                                                 await showModalBottomSheet(
                                                                                                   isScrollControlled: true,
@@ -2061,7 +2055,6 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                                 _model.proPromocodes = await ProPromocodesTable().queryRows(
                                                                                                   queryFn: (q) => q,
                                                                                                 );
-                                                                                                _shouldSetState = true;
                                                                                                 if (functions.checkProPromocode(_model.proPromocodeTextController.text, _model.proPromocodes?.toList())) {
                                                                                                   _model.promoOwner = await ProPromocodesTable().queryRows(
                                                                                                     queryFn: (q) => q.eqOrNull(
@@ -2069,7 +2062,6 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                                       _model.proPromocodeTextController.text,
                                                                                                     ),
                                                                                                   );
-                                                                                                  _shouldSetState = true;
                                                                                                   _model.useProPromo = true;
                                                                                                   safeSetState(() {});
                                                                                                 } else {
@@ -2105,7 +2097,6 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                                 'sum_to_pay': mainConstantsRow?.proPriceBel.toDouble(),
                                                                                                 'order_type': OrderType.pro_subscript.name,
                                                                                               });
-                                                                                              _shouldSetState = true;
                                                                                               if (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') {
                                                                                                 await OrdersTable().update(
                                                                                                   data: {
@@ -4326,13 +4317,19 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                         FutureBuilder<
                                                                             List<AdminDataRow>>(
                                                                           future:
-                                                                              AdminDataTable().querySingleRow(
+                                                                              AppQueryCache.instance.getOrFetch('admin_data_single', () => AdminDataTable().querySingleRow(
                                                                             queryFn: (q) =>
                                                                                 q,
-                                                                          ),
+                                                                          )),
                                                                           builder:
                                                                               (context, snapshot) {
                                                                             // Customize what your widget looks like when it's loading.
+                                                                            if (snapshot.hasError) {
+                                                                              return const AppErrorView();
+                                                                            }
+                                                                            if (snapshot.hasError) {
+                                                                              return const AppErrorView();
+                                                                            }
                                                                             if (!snapshot.hasData) {
                                                                               return Center(
                                                                                 child: SizedBox(
@@ -4340,7 +4337,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                                                   height: 10.0,
                                                                                   child: CircularProgressIndicator(
                                                                                     valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                      Color(0x00F9CAC6),
+                                                                                      Color(0xFFCD8882),
                                                                                     ),
                                                                                   ),
                                                                                 ),
@@ -4876,6 +4873,12 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                     builder:
                                                         (context, snapshot) {
                                                       // Customize what your widget looks like when it's loading.
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
                                                       if (!snapshot.hasData) {
                                                         return Center(
                                                           child: SizedBox(
@@ -4886,8 +4889,7 @@ class _ListPromocodesWidgetState extends State<ListPromocodesWidget> {
                                                               valueColor:
                                                                   AlwaysStoppedAnimation<
                                                                       Color>(
-                                                                Color(
-                                                                    0x00F9CAC6),
+                                                                Color(0xFFCD8882),
                                                               ),
                                                             ),
                                                           ),

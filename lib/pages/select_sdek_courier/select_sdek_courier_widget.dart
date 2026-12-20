@@ -16,6 +16,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'select_sdek_courier_model.dart';
+import '/shared/index.dart';
 export 'select_sdek_courier_model.dart';
 
 class SelectSdekCourierWidget extends StatefulWidget {
@@ -138,12 +139,11 @@ class _SelectSdekCourierWidgetState extends State<SelectSdekCourierWidget> {
           child: Visibility(
             visible: responsiveVisibility(
               context: context,
-              tablet: false,
-              tabletLandscape: false,
-              desktop: false,
+              tablet: true,
+              tabletLandscape: true,
+              desktop: true,
             ),
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 16.0),
@@ -153,11 +153,14 @@ class _SelectSdekCourierWidgetState extends State<SelectSdekCourierWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       FutureBuilder<List<ConstantsRow>>(
-                        future: ConstantsTable().querySingleRow(
+                        future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                           queryFn: (q) => q,
-                        ),
+                        )),
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
+                          if (snapshot.hasError) {
+                            return const AppErrorView();
+                          }
                           if (!snapshot.hasData) {
                             return Center(
                               child: SizedBox(
@@ -165,19 +168,12 @@ class _SelectSdekCourierWidgetState extends State<SelectSdekCourierWidget> {
                                 height: 10.0,
                                 child: CircularProgressIndicator(
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                    Color(0x00F9CAC6),
+                                    Color(0xFFCD8882),
                                   ),
                                 ),
                               ),
                             );
                           }
-                          List<ConstantsRow> mobConstantsRowList =
-                              snapshot.data!;
-
-                          final mobConstantsRow = mobConstantsRowList.isNotEmpty
-                              ? mobConstantsRowList.first
-                              : null;
-
                           return Container(
                             decoration: BoxDecoration(
                               color: FlutterFlowTheme.of(context)
@@ -1493,8 +1489,6 @@ class _SelectSdekCourierWidgetState extends State<SelectSdekCourierWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
                                                     if (!(_model.textFieldStreetTextController
@@ -1536,8 +1530,6 @@ class _SelectSdekCourierWidgetState extends State<SelectSdekCourierWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
                                                     if (_model.textFieldHouseTextController

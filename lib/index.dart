@@ -1,5 +1,4 @@
 // Export pages
-export '/test/home_old/home_old_widget.dart' show HomeOldWidget;
 export '/authentication/end_signup/end_signup_widget.dart' show EndSignupWidget;
 export '/authentication/loading/loading_widget.dart' show LoadingWidget;
 export '/authentication/reset_password/reset_password_widget.dart'
@@ -54,27 +53,15 @@ export '/pages/list_promocodes/list_promocodes_widget.dart'
     show ListPromocodesWidget;
 export '/pages/payment_you_kassa/payment_you_kassa_widget.dart'
     show PaymentYouKassaWidget;
-export '/test/making_order_copy/making_order_copy_widget.dart'
-    show MakingOrderCopyWidget;
 export '/pages/success_pro/success_pro_widget.dart' show SuccessProWidget;
 export '/pages/select_promo/select_promo_widget.dart' show SelectPromoWidget;
-export '/test/details_order_copy/details_order_copy_widget.dart'
-    show DetailsOrderCopyWidget;
-export '/test/details_order_copy2/details_order_copy2_widget.dart'
-    show DetailsOrderCopy2Widget;
-export '/pages/list_products_api/list_products_api_widget.dart'
-    show ListProductsApiWidget;
 export '/pages/q_rcode/q_rcode_widget.dart' show QRcodeWidget;
-export '/test/list_orders_copy/list_orders_copy_widget.dart'
-    show ListOrdersCopyWidget;
 export '/profile/settings/settings_widget.dart' show SettingsWidget;
 export '/pages/list_products_increasing/list_products_increasing_widget.dart'
     show ListProductsIncreasingWidget;
 export '/pages/home/home_widget.dart' show HomeWidget;
-export '/test/cart_copy/cart_copy_widget.dart' show CartCopyWidget;
 export '/pages/select_promo_new/select_promo_new_widget.dart'
     show SelectPromoNewWidget;
-export '/test/cart_copy2/cart_copy2_widget.dart' show CartCopy2Widget;
 export '/pages/list_products_banners/list_products_banners_widget.dart'
     show ListProductsBannersWidget;
 export '/pages/list_sale_banners/list_sale_banners_widget.dart'
@@ -82,7 +69,6 @@ export '/pages/list_sale_banners/list_sale_banners_widget.dart'
 export '/pages/list_waiting_bsnners/list_waiting_bsnners_widget.dart'
     show ListWaitingBsnnersWidget;
 export '/pages/cart_gift/cart_gift_widget.dart' show CartGiftWidget;
-export '/test/cart_gift_old/cart_gift_old_widget.dart' show CartGiftOldWidget;
 export '/pages/details_delivery/details_delivery_widget.dart'
     show DetailsDeliveryWidget;
 export '/pages/details_deliv_tinkoff/details_deliv_tinkoff_widget.dart'
@@ -91,11 +77,5 @@ export '/pages/making_order_onlinepayment/making_order_onlinepayment_widget.dart
     show MakingOrderOnlinepaymentWidget;
 export '/pages/success_order_cash/success_order_cash_widget.dart'
     show SuccessOrderCashWidget;
-export '/pages/details_product_old/details_product_old_widget.dart'
-    show DetailsProductOldWidget;
 export '/pages/list_notifications/list_notifications_widget.dart'
     show ListNotificationsWidget;
-export '/test/cart_gift_copy/cart_gift_copy_widget.dart'
-    show CartGiftCopyWidget;
-export '/pages/payment_you_kassa_copy/payment_you_kassa_copy_widget.dart'
-    show PaymentYouKassaCopyWidget;

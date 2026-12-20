@@ -10,6 +10,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'about_service_model.dart';
+import '/shared/index.dart';
 export 'about_service_model.dart';
 
 class AboutServiceWidget extends StatefulWidget {
@@ -99,9 +100,9 @@ class _AboutServiceWidgetState extends State<AboutServiceWidget> {
           child: Visibility(
             visible: responsiveVisibility(
               context: context,
-              tablet: false,
-              tabletLandscape: false,
-              desktop: false,
+              tablet: true,
+              tabletLandscape: true,
+              desktop: true,
             ),
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
@@ -181,6 +182,9 @@ class _AboutServiceWidgetState extends State<AboutServiceWidget> {
                             ),
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -188,7 +192,7 @@ class _AboutServiceWidgetState extends State<AboutServiceWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),

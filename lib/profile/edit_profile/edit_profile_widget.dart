@@ -18,6 +18,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'edit_profile_model.dart';
+import '/shared/index.dart';
 export 'edit_profile_model.dart';
 
 class EditProfileWidget extends StatefulWidget {
@@ -117,7 +118,11 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                 size: 24.0,
               ),
               onPressed: () async {
-                context.pushNamed(DetailsProfileWidget.routeName);
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.goNamed(DetailsProfileWidget.routeName);
+                }
               },
             ),
             title: Text(
@@ -137,7 +142,6 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           body: SafeArea(
             top: true,
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.89,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 0.0),
@@ -147,7 +151,6 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Container(
-                        height: MediaQuery.sizeOf(context).height * 0.79,
                         decoration: BoxDecoration(),
                         child: SingleChildScrollView(
                           child: Column(
@@ -937,14 +940,20 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               Builder(
                                 builder: (context) =>
                                     FutureBuilder<List<CountriesRow>>(
-                                  future: CountriesTable().querySingleRow(
+                                  future: AppQueryCache.instance.getOrFetch('country_${FFAppState().selectedCountry.countryId}', () => CountriesTable().querySingleRow(
                                     queryFn: (q) => q.eqOrNull(
                                       'id',
                                       FFAppState().selectedCountry.countryId,
                                     ),
-                                  ),
+                                  )),
                                   builder: (context, snapshot) {
                                     // Customize what your widget looks like when it's loading.
+                                    if (snapshot.hasError) {
+                                      return const AppErrorView();
+                                    }
+                                    if (snapshot.hasError) {
+                                      return const AppErrorView();
+                                    }
                                     if (!snapshot.hasData) {
                                       return Center(
                                         child: SizedBox(
@@ -953,21 +962,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                           child: CircularProgressIndicator(
                                             valueColor:
                                                 AlwaysStoppedAnimation<Color>(
-                                              Color(0x00F9CAC6),
+                                              Color(0xFFCD8882),
                                             ),
                                           ),
                                         ),
                                       );
                                     }
-                                    List<CountriesRow>
-                                        containerCountriesRowList =
-                                        snapshot.data!;
-
-                                    final containerCountriesRow =
-                                        containerCountriesRowList.isNotEmpty
-                                            ? containerCountriesRowList.first
-                                            : null;
-
                                     return InkWell(
                                       splashColor: Colors.transparent,
                                       focusColor: Colors.transparent,
@@ -1489,30 +1489,27 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   ),
                                 );
                               }
-                              if ((FFAppState().countrySelected != null) ||
-                                  (_model.isMinsk != null)) {
-                                await currentUserReference!
-                                    .update(createUsersRecordData(
-                                  countryIso:
+                              await currentUserReference
+                                  ?.update(createUsersRecordData(
+                                countryIso:
+                                    FFAppState().selectedCountry.isoCode,
+                                countryId:
+                                    FFAppState().selectedCountry.countryId,
+                                isMinsk: _model.isMinsk,
+                              ));
+                              await UsersTable().update(
+                                data: {
+                                  'country_iso':
                                       FFAppState().selectedCountry.isoCode,
-                                  countryId:
+                                  'country_id':
                                       FFAppState().selectedCountry.countryId,
-                                  isMinsk: _model.isMinsk,
-                                ));
-                                await UsersTable().update(
-                                  data: {
-                                    'country_iso':
-                                        FFAppState().selectedCountry.isoCode,
-                                    'country_id':
-                                        FFAppState().selectedCountry.countryId,
-                                    'is_minsk': _model.isMinsk,
-                                  },
-                                  matchingRows: (rows) => rows.eqOrNull(
-                                    'firebase_uid',
-                                    currentUserUid,
-                                  ),
-                                );
-                              }
+                                  'is_minsk': _model.isMinsk,
+                                },
+                                matchingRows: (rows) => rows.eqOrNull(
+                                  'firebase_uid',
+                                  currentUserUid,
+                                ),
+                              );
 
                               safeSetState(() {});
                               await showModalBottomSheet(

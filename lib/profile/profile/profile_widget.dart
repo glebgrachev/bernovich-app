@@ -17,6 +17,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'profile_model.dart';
+import '/shared/index.dart';
 export 'profile_model.dart';
 
 class ProfileWidget extends StatefulWidget {
@@ -270,6 +271,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                     ),
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
@@ -278,7 +285,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Color(0x00F9CAC6),
+                                                Color(0xFFCD8882),
                                               ),
                                             ),
                                           ),
@@ -636,6 +643,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                     builder:
                                                         (context, snapshot) {
                                                       // Customize what your widget looks like when it's loading.
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
                                                       if (!snapshot.hasData) {
                                                         return Center(
                                                           child: SizedBox(
@@ -646,24 +659,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                               valueColor:
                                                                   AlwaysStoppedAnimation<
                                                                       Color>(
-                                                                Color(
-                                                                    0x00F9CAC6),
+                                                                Color(0xFFCD8882),
                                                               ),
                                                             ),
                                                           ),
                                                         );
                                                       }
-                                                      List<UsersWithOrdersRow>
-                                                          containerUsersWithOrdersRowList =
-                                                          snapshot.data!;
-
-                                                      final containerUsersWithOrdersRow =
-                                                          containerUsersWithOrdersRowList
-                                                                  .isNotEmpty
-                                                              ? containerUsersWithOrdersRowList
-                                                                  .first
-                                                              : null;
-
                                                       return Container(
                                                         width:
                                                             MediaQuery.sizeOf(
@@ -695,6 +696,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                             builder: (context,
                                                                 snapshot) {
                                                               // Customize what your widget looks like when it's loading.
+                                                              if (snapshot.hasError) {
+                                                                return const AppErrorView();
+                                                              }
                                                               if (!snapshot
                                                                   .hasData) {
                                                                 return Center(
@@ -708,25 +712,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                                       valueColor:
                                                                           AlwaysStoppedAnimation<
                                                                               Color>(
-                                                                        Color(
-                                                                            0x00F9CAC6),
+                                                                        Color(0xFFCD8882),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 );
                                                               }
-                                                              List<ConstantsRow>
-                                                                  rowConstantsRowList =
-                                                                  snapshot
-                                                                      .data!;
-
-                                                              final rowConstantsRow =
-                                                                  rowConstantsRowList
-                                                                          .isNotEmpty
-                                                                      ? rowConstantsRowList
-                                                                          .first
-                                                                      : null;
-
                                                               return Row(
                                                                 mainAxisSize:
                                                                     MainAxisSize

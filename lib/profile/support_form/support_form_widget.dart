@@ -15,6 +15,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'support_form_model.dart';
+import '/shared/index.dart';
 export 'support_form_model.dart';
 
 class SupportFormWidget extends StatefulWidget {
@@ -1063,11 +1064,14 @@ class _SupportFormWidgetState extends State<SupportFormWidget> {
                     Align(
                       alignment: AlignmentDirectional(0.0, 1.0),
                       child: FutureBuilder<List<AdminDataRow>>(
-                        future: AdminDataTable().querySingleRow(
+                        future: AppQueryCache.instance.getOrFetch('admin_data_single', () => AdminDataTable().querySingleRow(
                           queryFn: (q) => q,
-                        ),
+                        )),
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
+                          if (snapshot.hasError) {
+                            return const AppErrorView();
+                          }
                           if (!snapshot.hasData) {
                             return Center(
                               child: SizedBox(
@@ -1075,7 +1079,7 @@ class _SupportFormWidgetState extends State<SupportFormWidget> {
                                 height: 10.0,
                                 child: CircularProgressIndicator(
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                    Color(0x00F9CAC6),
+                                    Color(0xFFCD8882),
                                   ),
                                 ),
                               ),

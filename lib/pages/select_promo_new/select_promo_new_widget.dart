@@ -17,6 +17,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'select_promo_new_model.dart';
+import '/shared/index.dart';
 export 'select_promo_new_model.dart';
 
 class SelectPromoNewWidget extends StatefulWidget {
@@ -140,11 +141,8 @@ class _SelectPromoNewWidgetState extends State<SelectPromoNewWidget> {
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 24.0),
                               child: FFButtonWidget(
-                                onPressed: (FFAppState().selectedPromocode ==
-                                        null)
-                                    ? null
-                                    : () async {
-                                        await showModalBottomSheet(
+                                onPressed: () async {
+                                  await showModalBottomSheet(
                                           isScrollControlled: true,
                                           backgroundColor: Colors.transparent,
                                           enableDrag: false,
@@ -242,6 +240,9 @@ class _SelectPromoNewWidgetState extends State<SelectPromoNewWidget> {
                               .future,
                           builder: (context, snapshot) {
                             // Customize what your widget looks like when it's loading.
+                            if (snapshot.hasError) {
+                              return const AppErrorView();
+                            }
                             if (!snapshot.hasData) {
                               return Center(
                                 child: SizedBox(
@@ -249,7 +250,7 @@ class _SelectPromoNewWidgetState extends State<SelectPromoNewWidget> {
                                   height: 10.0,
                                   child: CircularProgressIndicator(
                                     valueColor: AlwaysStoppedAnimation<Color>(
-                                      Color(0x00F9CAC6),
+                                      Color(0xFFCD8882),
                                     ),
                                   ),
                                 ),
@@ -321,11 +322,9 @@ class _SelectPromoNewWidgetState extends State<SelectPromoNewWidget> {
                   child: Align(
                     alignment: AlignmentDirectional(0.0, 0.0),
                     child: FFButtonWidget(
-                      onPressed: (FFAppState().selectedPromocode == null)
-                          ? null
-                          : () async {
-                              context.safePop();
-                            },
+                      onPressed: () async {
+                        context.safePop();
+                      },
                       text: 'ВЫБРАТЬ',
                       options: FFButtonOptions(
                         width: double.infinity,

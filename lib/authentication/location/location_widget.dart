@@ -13,6 +13,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'location_model.dart';
+import '/shared/index.dart';
 export 'location_model.dart';
 
 class LocationWidget extends StatefulWidget {
@@ -159,14 +160,17 @@ class _LocationWidgetState extends State<LocationWidget> {
                       ),
                       Builder(
                         builder: (context) => FutureBuilder<List<CountriesRow>>(
-                          future: CountriesTable().querySingleRow(
+                          future: AppQueryCache.instance.getOrFetch('country_${FFAppState().selectedCountry.countryId}', () => CountriesTable().querySingleRow(
                             queryFn: (q) => q.eqOrNull(
                               'id',
                               FFAppState().selectedCountry.countryId,
                             ),
-                          ),
+                          )),
                           builder: (context, snapshot) {
                             // Customize what your widget looks like when it's loading.
+                            if (snapshot.hasError) {
+                              return const AppErrorView();
+                            }
                             if (!snapshot.hasData) {
                               return Center(
                                 child: SizedBox(
@@ -174,7 +178,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                                   height: 10.0,
                                   child: CircularProgressIndicator(
                                     valueColor: AlwaysStoppedAnimation<Color>(
-                                      Color(0x00F9CAC6),
+                                      Color(0xFFCD8882),
                                     ),
                                   ),
                                 ),

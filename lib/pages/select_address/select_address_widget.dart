@@ -23,6 +23,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'select_address_model.dart';
+import '/shared/index.dart';
 export 'select_address_model.dart';
 
 class SelectAddressWidget extends StatefulWidget {
@@ -126,7 +127,11 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                 size: 24.0,
               ),
               onPressed: () async {
-                context.pushNamed(MakingOrderWidget.routeName);
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.goNamed(MakingOrderWidget.routeName);
+                }
               },
             ),
             title: Align(
@@ -158,6 +163,9 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                 ),
                 builder: (context, snapshot) {
                   // Customize what your widget looks like when it's loading.
+                  if (snapshot.hasError) {
+                    return const AppErrorView();
+                  }
                   if (!snapshot.hasData) {
                     return Center(
                       child: SizedBox(
@@ -165,7 +173,7 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                         height: 10.0,
                         child: CircularProgressIndicator(
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0x00F9CAC6),
+                            Color(0xFFCD8882),
                           ),
                         ),
                       ),
@@ -241,11 +249,14 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
             child: Stack(
               children: [
                 FutureBuilder<List<ConstantsRow>>(
-                  future: ConstantsTable().querySingleRow(
+                  future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                     queryFn: (q) => q,
-                  ),
+                  )),
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
+                    if (snapshot.hasError) {
+                      return const AppErrorView();
+                    }
                     if (!snapshot.hasData) {
                       return Center(
                         child: SizedBox(
@@ -253,18 +264,12 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                           height: 10.0,
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              Color(0x00F9CAC6),
+                              Color(0xFFCD8882),
                             ),
                           ),
                         ),
                       );
                     }
-                    List<ConstantsRow> mainConstantsRowList = snapshot.data!;
-
-                    final mainConstantsRow = mainConstantsRowList.isNotEmpty
-                        ? mainConstantsRowList.first
-                        : null;
-
                     return Container(
                       height: MediaQuery.sizeOf(context).height * 0.89,
                       decoration: BoxDecoration(),
@@ -293,6 +298,12 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                                       .future,
                                   builder: (context, snapshot) {
                                     // Customize what your widget looks like when it's loading.
+                                    if (snapshot.hasError) {
+                                      return const AppErrorView();
+                                    }
+                                    if (snapshot.hasError) {
+                                      return const AppErrorView();
+                                    }
                                     if (!snapshot.hasData) {
                                       return Center(
                                         child: SizedBox(
@@ -301,7 +312,7 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                                           child: CircularProgressIndicator(
                                             valueColor:
                                                 AlwaysStoppedAnimation<Color>(
-                                              Color(0x00F9CAC6),
+                                              Color(0xFFCD8882),
                                             ),
                                           ),
                                         ),
@@ -898,8 +909,7 @@ class _SelectAddressWidgetState extends State<SelectAddressWidget>
                                                                     next) =>
                                                                 curr < next
                                                                     ? curr
-                                                                    : next) ??
-                                                            0)
+                                                                    : next))
                                                     .toInt()
                                                     .ms),
                                             FadeEffect(

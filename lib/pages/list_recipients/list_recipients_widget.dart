@@ -18,6 +18,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_recipients_model.dart';
+import '/shared/index.dart';
 export 'list_recipients_model.dart';
 
 class ListRecipientsWidget extends StatefulWidget {
@@ -89,7 +90,11 @@ class _ListRecipientsWidgetState extends State<ListRecipientsWidget>
               size: 24.0,
             ),
             onPressed: () async {
-              context.pushNamed(MakingOrderWidget.routeName);
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.goNamed(MakingOrderWidget.routeName);
+              }
             },
           ),
           title: Text(
@@ -157,6 +162,9 @@ class _ListRecipientsWidgetState extends State<ListRecipientsWidget>
                             .future,
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
+                          if (snapshot.hasError) {
+                            return const AppErrorView();
+                          }
                           if (!snapshot.hasData) {
                             return Center(
                               child: SizedBox(
@@ -164,7 +172,7 @@ class _ListRecipientsWidgetState extends State<ListRecipientsWidget>
                                 height: 10.0,
                                 child: CircularProgressIndicator(
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                    Color(0x00F9CAC6),
+                                    Color(0xFFCD8882),
                                   ),
                                 ),
                               ),
@@ -634,8 +642,7 @@ class _ListRecipientsWidgetState extends State<ListRecipientsWidget>
                                                   ].reduce((curr, next) =>
                                                       curr < next
                                                           ? curr
-                                                          : next) ??
-                                                  0)
+                                                          : next))
                                           .toInt()
                                           .ms),
                                   FadeEffect(

@@ -118,12 +118,11 @@ class _SelectSdekPvzWidgetState extends State<SelectSdekPvzWidget> {
           child: Visibility(
             visible: responsiveVisibility(
               context: context,
-              tablet: false,
-              tabletLandscape: false,
-              desktop: false,
+              tablet: true,
+              tabletLandscape: true,
+              desktop: true,
             ),
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsets.all(16.0),

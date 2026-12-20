@@ -20,6 +20,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_products_model.dart';
+import '/shared/index.dart';
 export 'list_products_model.dart';
 
 class ListProductsWidget extends StatefulWidget {
@@ -164,6 +165,9 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                             ),
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -171,15 +175,12 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),
                                 );
                               }
-                              List<WaitlistDetailsRow>
-                                  waitlistWaitlistDetailsRowList =
-                                  snapshot.data!;
 
                               return Container(
                                 decoration: BoxDecoration(),
@@ -203,6 +204,12 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                             .future,
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
@@ -211,7 +218,7 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Color(0x00F9CAC6),
+                                                Color(0xFFCD8882),
                                               ),
                                             ),
                                           ),
@@ -236,11 +243,17 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                           child:
                                               FutureBuilder<List<ConstantsRow>>(
                                             future:
-                                                ConstantsTable().querySingleRow(
+                                                AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                               queryFn: (q) => q,
-                                            ),
+                                            )),
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
                                               if (!snapshot.hasData) {
                                                 return Center(
                                                   child: SizedBox(
@@ -251,7 +264,7 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                                       valueColor:
                                                           AlwaysStoppedAnimation<
                                                               Color>(
-                                                        Color(0x00F9CAC6),
+                                                        Color(0xFFCD8882),
                                                       ),
                                                     ),
                                                   ),
@@ -290,6 +303,12 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                                   ),
                                                   builder: (context, snapshot) {
                                                     // Customize what your widget looks like when it's loading.
+                                                    if (snapshot.hasError) {
+                                                      return const AppErrorView();
+                                                    }
+                                                    if (snapshot.hasError) {
+                                                      return const AppErrorView();
+                                                    }
                                                     if (!snapshot.hasData) {
                                                       return Center(
                                                         child: SizedBox(
@@ -300,7 +319,7 @@ class _ListProductsWidgetState extends State<ListProductsWidget> {
                                                             valueColor:
                                                                 AlwaysStoppedAnimation<
                                                                     Color>(
-                                                              Color(0x00F9CAC6),
+                                                              Color(0xFFCD8882),
                                                             ),
                                                           ),
                                                         ),

@@ -1,1 +1,1 @@
-export 'color_swatch_row.dart' show ColorSwatchRow;
+// Custom widgets barrel file.

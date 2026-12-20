@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart'
-    show ChangeNotifier, Color, Colors, VoidCallback;
+import 'package:flutter/material.dart' show ChangeNotifier, VoidCallback;
 import '/backend/backend.dart';
 import '/backend/schema/enums/enums.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -128,11 +127,10 @@ class FFAppState extends ChangeNotifier {
           _waitlist;
     });
     await _safeInitAsync(() async {
-      _blogerPromoEnd =
-          await secureStorage.read(key: 'ff_blogerPromoEnd') != null
-              ? DateTime.fromMillisecondsSinceEpoch(
-                  (await secureStorage.getInt('ff_blogerPromoEnd'))!)
-              : _blogerPromoEnd;
+      final storedTs = await secureStorage.getInt('ff_blogerPromoEnd');
+      if (storedTs != null) {
+        _blogerPromoEnd = DateTime.fromMillisecondsSinceEpoch(storedTs);
+      }
     });
   }
 
@@ -875,12 +873,6 @@ class FFAppState extends ChangeNotifier {
     }
     secureStorage.delete(key: 'ff_blogerPromoEnd');
   }
-}
-
-void _safeInit(Function() initializeField) {
-  try {
-    initializeField();
-  } catch (_) {}
 }
 
 Future _safeInitAsync(Function() initializeField) async {

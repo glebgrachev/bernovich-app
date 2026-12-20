@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'about_us_model.dart';
+import '/shared/index.dart';
 export 'about_us_model.dart';
 
 class AboutUsWidget extends StatefulWidget {
@@ -113,11 +114,14 @@ class _AboutUsWidgetState extends State<AboutUsWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 0.0),
                     child: FutureBuilder<List<AboutServiceRow>>(
-                      future: AboutServiceTable().querySingleRow(
+                      future: AppQueryCache.instance.getOrFetch('about_service_single', () => AboutServiceTable().querySingleRow(
                         queryFn: (q) => q,
-                      ),
+                      )),
                       builder: (context, snapshot) {
                         // Customize what your widget looks like when it's loading.
+                        if (snapshot.hasError) {
+                          return const AppErrorView();
+                        }
                         if (!snapshot.hasData) {
                           return Center(
                             child: SizedBox(
@@ -125,7 +129,7 @@ class _AboutUsWidgetState extends State<AboutUsWidget> {
                               height: 10.0,
                               child: CircularProgressIndicator(
                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                  Color(0x00F9CAC6),
+                                  Color(0xFFCD8882),
                                 ),
                               ),
                             ),

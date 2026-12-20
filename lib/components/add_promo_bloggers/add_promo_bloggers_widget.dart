@@ -11,6 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'add_promo_bloggers_model.dart';
+import '/shared/index.dart';
 export 'add_promo_bloggers_model.dart';
 
 class AddPromoBloggersWidget extends StatefulWidget {
@@ -52,11 +53,14 @@ class _AddPromoBloggersWidgetState extends State<AddPromoBloggersWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 0.0),
       child: FutureBuilder<List<ConstantsRow>>(
-        future: ConstantsTable().querySingleRow(
+        future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
           queryFn: (q) => q,
-        ),
+        )),
         builder: (context, snapshot) {
           // Customize what your widget looks like when it's loading.
+          if (snapshot.hasError) {
+            return const AppErrorView();
+          }
           if (!snapshot.hasData) {
             return Center(
               child: SizedBox(
@@ -64,7 +68,7 @@ class _AddPromoBloggersWidgetState extends State<AddPromoBloggersWidget> {
                 height: 10.0,
                 child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    Color(0x00F9CAC6),
+                    Color(0xFFCD8882),
                   ),
                 ),
               ),
@@ -356,7 +360,6 @@ class _AddPromoBloggersWidgetState extends State<AddPromoBloggersWidget> {
                             },
                           ).then((value) => safeSetState(() {}));
 
-                          if (_shouldSetState) safeSetState(() {});
                           return;
                         }
 

@@ -105,7 +105,6 @@ class _LoginWidgetState extends State<LoginWidget> {
           body: SafeArea(
             top: true,
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.89,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 24.0),
@@ -113,32 +112,34 @@ class _LoginWidgetState extends State<LoginWidget> {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Container(
-                          width: MediaQuery.sizeOf(context).width * 1.0,
-                          height: 28.0,
-                          decoration: BoxDecoration(
-                            color:
-                                FlutterFlowTheme.of(context).primaryBackground,
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8.0),
-                            child: Image.asset(
-                              'assets/images/logo_text.png',
-                              width: 200.0,
-                              height: 200.0,
-                              fit: BoxFit.contain,
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Container(
+                            width: MediaQuery.sizeOf(context).width * 1.0,
+                            height: 28.0,
+                            decoration: BoxDecoration(
+                              color:
+                                  FlutterFlowTheme.of(context).primaryBackground,
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8.0),
+                              child: Image.asset(
+                                'assets/images/logo_text.png',
+                                width: 200.0,
+                                height: 200.0,
+                                fit: BoxFit.contain,
+                              ),
                             ),
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 32.0, 0.0, 0.0),
-                          child: Container(
-                            decoration: BoxDecoration(),
-                            child: SingleChildScrollView(
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 32.0, 0.0, 0.0),
+                              child: Container(
+                                decoration: BoxDecoration(),
+                                child: SingleChildScrollView(
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -573,7 +574,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             ),
                           ),
                         ),
+                        ),
                       ],
+                    ),
                     ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
@@ -652,7 +655,6 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           LoadingWidget.routeName,
                                           context.mounted);
 
-                                      if (_shouldSetState) safeSetState(() {});
                                       return;
                                     }
 

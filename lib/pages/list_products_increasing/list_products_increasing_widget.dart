@@ -20,6 +20,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_products_increasing_model.dart';
+import '/shared/index.dart';
 export 'list_products_increasing_model.dart';
 
 class ListProductsIncreasingWidget extends StatefulWidget {
@@ -181,6 +182,9 @@ class _ListProductsIncreasingWidgetState
                                   .future,
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -189,7 +193,7 @@ class _ListProductsIncreasingWidgetState
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),
@@ -206,11 +210,17 @@ class _ListProductsIncreasingWidgetState
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         20.0, 0.0, 20.0, 0.0),
                                     child: FutureBuilder<List<ConstantsRow>>(
-                                      future: ConstantsTable().querySingleRow(
+                                      future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                         queryFn: (q) => q,
-                                      ),
+                                      )),
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
                                         if (!snapshot.hasData) {
                                           return Center(
                                             child: SizedBox(
@@ -220,7 +230,7 @@ class _ListProductsIncreasingWidgetState
                                                 valueColor:
                                                     AlwaysStoppedAnimation<
                                                         Color>(
-                                                  Color(0x00F9CAC6),
+                                                  Color(0xFFCD8882),
                                                 ),
                                               ),
                                             ),
@@ -266,6 +276,12 @@ class _ListProductsIncreasingWidgetState
                                                   ),
                                                   builder: (context, snapshot) {
                                                     // Customize what your widget looks like when it's loading.
+                                                    if (snapshot.hasError) {
+                                                      return const AppErrorView();
+                                                    }
+                                                    if (snapshot.hasError) {
+                                                      return const AppErrorView();
+                                                    }
                                                     if (!snapshot.hasData) {
                                                       return Center(
                                                         child: SizedBox(
@@ -276,7 +292,7 @@ class _ListProductsIncreasingWidgetState
                                                             valueColor:
                                                                 AlwaysStoppedAnimation<
                                                                     Color>(
-                                                              Color(0x00F9CAC6),
+                                                              Color(0xFFCD8882),
                                                             ),
                                                           ),
                                                         ),
@@ -826,16 +842,16 @@ class _ListProductsIncreasingWidgetState
                                                           },
                                                           increaseCount:
                                                               () async {
-                                                            if (cartItemsCartItemsDetailsRowList
+                                                            if ((cartItemsCartItemsDetailsRowList
                                                                     .where((e) =>
                                                                         e.productId ==
                                                                         wrapProductsWithDetailsRow
                                                                             .id)
                                                                     .toList()
-                                                                    .firstOrNull!
-                                                                    .count! <
-                                                                wrapProductsWithDetailsRow
-                                                                    .countInStock!) {
+                                                                    .firstOrNull
+                                                                    ?.count ?? 0) <
+                                                                (wrapProductsWithDetailsRow
+                                                                    .countInStock ?? 0)) {
                                                               await CartItemsTable()
                                                                   .update(
                                                                 data: {
@@ -844,8 +860,8 @@ class _ListProductsIncreasingWidgetState
                                                                               e.productId ==
                                                                               wrapProductsWithDetailsRow.id)
                                                                           .toList()
-                                                                          .firstOrNull!
-                                                                          .count!) +
+                                                                          .firstOrNull
+                                                                          ?.count ?? 0) +
                                                                       1,
                                                                 },
                                                                 matchingRows:
@@ -984,11 +1000,14 @@ class _ListProductsIncreasingWidgetState
                                   .secondaryBackground,
                             ),
                             child: FutureBuilder<List<BannersRow>>(
-                              future: BannersTable().queryRows(
+                              future: AppQueryCache.instance.getOrFetch('banners_all', () => BannersTable().queryRows(
                                 queryFn: (q) => q,
-                              ),
+                              )),
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -997,7 +1016,7 @@ class _ListProductsIncreasingWidgetState
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),

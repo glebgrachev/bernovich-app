@@ -16,6 +16,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'categories_model.dart';
+import '/shared/index.dart';
 export 'categories_model.dart';
 
 class CategoriesWidget extends StatefulWidget {
@@ -208,16 +209,19 @@ class _CategoriesWidgetState extends State<CategoriesWidget> {
                                 FlutterFlowTheme.of(context).primaryBackground,
                           ),
                           child: FutureBuilder<List<CategoriesRow>>(
-                            future: CategoriesTable().queryRows(
+                            future: AppQueryCache.instance.getOrFetch('categories_active', () => CategoriesTable().queryRows(
                               queryFn: (q) => q
                                   .eqOrNull(
                                     'is_active',
                                     true,
                                   )
                                   .order('id', ascending: true),
-                            ),
+                            )),
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -225,7 +229,7 @@ class _CategoriesWidgetState extends State<CategoriesWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),
@@ -304,6 +308,9 @@ class _CategoriesWidgetState extends State<CategoriesWidget> {
                             ),
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -311,7 +318,7 @@ class _CategoriesWidgetState extends State<CategoriesWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),

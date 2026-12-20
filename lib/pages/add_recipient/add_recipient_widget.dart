@@ -113,7 +113,6 @@ class _AddRecipientWidgetState extends State<AddRecipientWidget> {
           body: SafeArea(
             top: true,
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.89,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 16.0, 16.0, 16.0),
@@ -121,9 +120,10 @@ class _AddRecipientWidgetState extends State<AddRecipientWidget> {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      decoration: BoxDecoration(),
-                      child: SingleChildScrollView(
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(),
+                        child: SingleChildScrollView(
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
                           children: [
@@ -933,6 +933,7 @@ class _AddRecipientWidgetState extends State<AddRecipientWidget> {
                           ].addToEnd(SizedBox(height: 96.0)),
                         ),
                       ),
+                    ),
                     ),
                     Align(
                       alignment: AlignmentDirectional(0.0, 1.0),

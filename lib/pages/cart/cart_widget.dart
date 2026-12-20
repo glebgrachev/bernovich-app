@@ -25,6 +25,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'cart_model.dart';
+import '/shared/index.dart';
 export 'cart_model.dart';
 
 class CartWidget extends StatefulWidget {
@@ -227,6 +228,9 @@ class _CartWidgetState extends State<CartWidget> {
                 .future,
             builder: (context, snapshot) {
               // Customize what your widget looks like when it's loading.
+              if (snapshot.hasError) {
+                return const AppErrorView();
+              }
               if (!snapshot.hasData) {
                 return Center(
                   child: SizedBox(
@@ -234,20 +238,12 @@ class _CartWidgetState extends State<CartWidget> {
                     height: 10.0,
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
-                        Color(0x00F9CAC6),
+                        Color(0xFFCD8882),
                       ),
                     ),
                   ),
                 );
               }
-              List<UsersWithOrdersRow> userWithOrdersUsersWithOrdersRowList =
-                  snapshot.data!;
-
-              final userWithOrdersUsersWithOrdersRow =
-                  userWithOrdersUsersWithOrdersRowList.isNotEmpty
-                      ? userWithOrdersUsersWithOrdersRowList.first
-                      : null;
-
               return Container(
                 height: MediaQuery.sizeOf(context).height * 0.9,
                 decoration: BoxDecoration(),
@@ -269,6 +265,9 @@ class _CartWidgetState extends State<CartWidget> {
                           .future,
                       builder: (context, snapshot) {
                         // Customize what your widget looks like when it's loading.
+                        if (snapshot.hasError) {
+                          return const AppErrorView();
+                        }
                         if (!snapshot.hasData) {
                           return Center(
                             child: SizedBox(
@@ -276,7 +275,7 @@ class _CartWidgetState extends State<CartWidget> {
                               height: 10.0,
                               child: CircularProgressIndicator(
                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                  Color(0x00F9CAC6),
+                                  Color(0xFFCD8882),
                                 ),
                               ),
                             ),
@@ -309,6 +308,9 @@ class _CartWidgetState extends State<CartWidget> {
                                 .future,
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
+                              if (snapshot.hasError) {
+                                return const AppErrorView();
+                              }
                               if (!snapshot.hasData) {
                                 return Center(
                                   child: SizedBox(
@@ -316,7 +318,7 @@ class _CartWidgetState extends State<CartWidget> {
                                     height: 10.0,
                                     child: CircularProgressIndicator(
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                        Color(0x00F9CAC6),
+                                        Color(0xFFCD8882),
                                       ),
                                     ),
                                   ),
@@ -466,11 +468,17 @@ class _CartWidgetState extends State<CartWidget> {
                                       ),
                                       FutureBuilder<List<CurrencyRatesRow>>(
                                         future:
-                                            CurrencyRatesTable().querySingleRow(
+                                            AppQueryCache.instance.getOrFetch('currency_rates_single', () => CurrencyRatesTable().querySingleRow(
                                           queryFn: (q) => q,
-                                        ),
+                                        )),
                                         builder: (context, snapshot) {
                                           // Customize what your widget looks like when it's loading.
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
                                           if (!snapshot.hasData) {
                                             return Center(
                                               child: SizedBox(
@@ -481,7 +489,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                   valueColor:
                                                       AlwaysStoppedAnimation<
                                                           Color>(
-                                                    Color(0x00F9CAC6),
+                                                    Color(0xFFCD8882),
                                                   ),
                                                 ),
                                               ),
@@ -572,6 +580,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                         (context,
                                                                             snapshot) {
                                                                       // Customize what your widget looks like when it's loading.
+                                                                      if (snapshot.hasError) {
+                                                                        return const AppErrorView();
+                                                                      }
                                                                       if (!snapshot
                                                                           .hasData) {
                                                                         return Center(
@@ -584,7 +595,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             child:
                                                                                 CircularProgressIndicator(
                                                                               valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                Color(0x00F9CAC6),
+                                                                                Color(0xFFCD8882),
                                                                               ),
                                                                             ),
                                                                           ),
@@ -656,7 +667,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                 ),
                                                                               );
                                                                               FFAppState().addToCartItems(productComponentProductsWithDetailsRow.id!);
-                                                                              FFAppState().cartItemsCount = _model.cartItemsCount12!.firstOrNull!.cartItems!;
+                                                                              FFAppState().cartItemsCount = (_model.cartItemsCount12?.firstOrNull?.cartItems ?? 0);
                                                                               safeSetState(() {});
                                                                               await showModalBottomSheet(
                                                                                 isScrollControlled: true,
@@ -727,7 +738,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                 ),
                                                                               );
                                                                               FFAppState().addToCartItems(productComponentProductsWithDetailsRow.id!);
-                                                                              FFAppState().cartItemsCount = _model.cartItemsCountGuestFavorite!.firstOrNull!.totalItems!;
+                                                                              FFAppState().cartItemsCount = (_model.cartItemsCountGuestFavorite?.firstOrNull?.totalItems ?? 0);
                                                                               safeSetState(() {});
                                                                               await showModalBottomSheet(
                                                                                 isScrollControlled: true,
@@ -823,7 +834,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             );
                                                                             FFAppState().removeFromCartItems(productComponentProductsWithDetailsRow.id!);
                                                                             FFAppState().cartItemsCount =
-                                                                                _model.cartItemsCount13!.firstOrNull!.cartItems!;
+                                                                                (_model.cartItemsCount13?.firstOrNull?.cartItems ?? 0);
                                                                             safeSetState(() {});
                                                                           } else {
                                                                             _model.cartItemsCountFevoriteRemove =
@@ -835,7 +846,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             );
                                                                             FFAppState().removeFromCartItems(productComponentProductsWithDetailsRow.id!);
                                                                             FFAppState().cartItemsCount =
-                                                                                _model.cartItemsCountFevoriteRemove!.firstOrNull!.totalItems!;
+                                                                                (_model.cartItemsCountFevoriteRemove?.firstOrNull?.totalItems ?? 0);
                                                                             safeSetState(() {});
                                                                           }
 
@@ -1123,6 +1134,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                   builder: (context,
                                                                       snapshot) {
                                                                     // Customize what your widget looks like when it's loading.
+                                                                    if (snapshot.hasError) {
+                                                                      return const AppErrorView();
+                                                                    }
                                                                     if (!snapshot
                                                                         .hasData) {
                                                                       return Center(
@@ -1136,7 +1150,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                               CircularProgressIndicator(
                                                                             valueColor:
                                                                                 AlwaysStoppedAnimation<Color>(
-                                                                              Color(0x00F9CAC6),
+                                                                              Color(0xFFCD8882),
                                                                             ),
                                                                           ),
                                                                         ),
@@ -1168,18 +1182,25 @@ class _CartWidgetState extends State<CartWidget> {
                                                                           List<
                                                                               ProductsWithDetailsRow>>(
                                                                         future:
-                                                                            ProductsWithDetailsTable().queryRows(
-                                                                          queryFn: (q) => q
-                                                                              .eqOrNull(
-                                                                                'status',
-                                                                                ProductStatus.active.name,
-                                                                              )
-                                                                              .order('created_at'),
+                                                                            AppQueryCache.instance.getOrFetch(
+                                                                          'products_active_created',
+                                                                          () => ProductsWithDetailsTable().queryRows(
+                                                                            queryFn: (q) => q
+                                                                                .eqOrNull(
+                                                                                  'status',
+                                                                                  ProductStatus.active.name,
+                                                                                )
+                                                                                .order('created_at'),
+                                                                          ),
+                                                                          ttl: const Duration(minutes: 2),
                                                                         ),
                                                                         builder:
                                                                             (context,
                                                                                 snapshot) {
                                                                           // Customize what your widget looks like when it's loading.
+                                                                          if (snapshot.hasError) {
+                                                                            return const AppErrorView();
+                                                                          }
                                                                           if (!snapshot
                                                                               .hasData) {
                                                                             return Center(
@@ -1188,7 +1209,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                 height: 10.0,
                                                                                 child: CircularProgressIndicator(
                                                                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                    Color(0x00F9CAC6),
+                                                                                    Color(0xFFCD8882),
                                                                                   ),
                                                                                 ),
                                                                               ),
@@ -1260,7 +1281,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                         ),
                                                                                       );
                                                                                       FFAppState().addToCartItems(listViewFavoritesProductsWithDetailsRow.id!);
-                                                                                      FFAppState().cartItemsCount = _model.cartItemsCountEmptyFavorites!.firstOrNull!.cartItems!;
+                                                                                      FFAppState().cartItemsCount = (_model.cartItemsCountEmptyFavorites?.firstOrNull?.cartItems ?? 0);
                                                                                       safeSetState(() {});
                                                                                       await showModalBottomSheet(
                                                                                         isScrollControlled: true,
@@ -1328,7 +1349,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       ),
                                                                                     );
                                                                                     FFAppState().addToCartItems(listViewFavoritesProductsWithDetailsRow.id!);
-                                                                                    FFAppState().cartItemsCount = _model.cartItemsCountGuestFavoriteEmpty!.firstOrNull!.totalItems!;
+                                                                                    FFAppState().cartItemsCount = (_model.cartItemsCountGuestFavoriteEmpty?.firstOrNull?.totalItems ?? 0);
                                                                                     safeSetState(() {});
                                                                                     await showModalBottomSheet(
                                                                                       isScrollControlled: true,
@@ -1383,7 +1404,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       ),
                                                                                     );
                                                                                     FFAppState().removeFromCartItems(listViewFavoritesProductsWithDetailsRow.id!);
-                                                                                    FFAppState().cartItemsCount = _model.cartItemsCountFavoriteEmptyRemove!.firstOrNull!.cartItems!;
+                                                                                    FFAppState().cartItemsCount = (_model.cartItemsCountFavoriteEmptyRemove?.firstOrNull?.cartItems ?? 0);
                                                                                     safeSetState(() {});
                                                                                   } else {
                                                                                     _model.cartItemsCountFevoriteEmptyRemove = await GuestsWithDataTable().queryRows(
@@ -1393,7 +1414,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       ),
                                                                                     );
                                                                                     FFAppState().removeFromCartItems(listViewFavoritesProductsWithDetailsRow.id!);
-                                                                                    FFAppState().cartItemsCount = _model.cartItemsCountFevoriteEmptyRemove!.firstOrNull!.totalItems!;
+                                                                                    FFAppState().cartItemsCount = (_model.cartItemsCountFevoriteEmptyRemove?.firstOrNull?.totalItems ?? 0);
                                                                                     safeSetState(() {});
                                                                                   }
 
@@ -1694,7 +1715,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       currentUserUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCount9!.firstOrNull!.cartItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCount9?.firstOrNull?.cartItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 } else {
                                                                                   _model.cartItemsCountGuestCartMinus = await GuestsWithDataTable().queryRows(
@@ -1703,7 +1724,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       FFAppState().guestUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCountGuestCartMinus!.firstOrNull!.totalItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCountGuestCartMinus?.firstOrNull?.totalItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 }
                                                                               }
@@ -1738,7 +1759,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       currentUserUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCount10!.firstOrNull!.cartItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCount10?.firstOrNull?.cartItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 } else {
                                                                                   _model.cartItemsCountGuestCartPlus = await GuestsWithDataTable().queryRows(
@@ -1747,7 +1768,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       FFAppState().guestUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCountGuestCartPlus!.firstOrNull!.totalItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCountGuestCartPlus?.firstOrNull?.totalItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 }
                                                                               } else {
@@ -1818,7 +1839,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                     currentUserUid,
                                                                                   ),
                                                                                 );
-                                                                                FFAppState().cartItemsCount = _model.cartItemsCount11!.firstOrNull!.cartItems!;
+                                                                                FFAppState().cartItemsCount = (_model.cartItemsCount11?.firstOrNull?.cartItems ?? 0);
                                                                                 FFAppState().removeFromCartItems(cartItemsItem.productId!);
                                                                                 safeSetState(() {});
                                                                                 if (cartItemsItem.isGift!) {
@@ -1833,7 +1854,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                   ),
                                                                                 );
                                                                                 FFAppState().removeFromCartItems(cartItemsItem.productId!);
-                                                                                FFAppState().cartItemsCount = _model.cartItemsCountGuestCartRemove!.firstOrNull!.totalItems!;
+                                                                                FFAppState().cartItemsCount = (_model.cartItemsCountGuestCartRemove?.firstOrNull?.totalItems ?? 0);
                                                                                 safeSetState(() {});
                                                                                 if (cartItemsItem.isGift!) {
                                                                                   FFAppState().removeFromGiftCartItems(cartItemsItem.productId!);
@@ -2286,6 +2307,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                         (context,
                                                                             snapshot) {
                                                                       // Customize what your widget looks like when it's loading.
+                                                                      if (snapshot.hasError) {
+                                                                        return const AppErrorView();
+                                                                      }
                                                                       if (!snapshot
                                                                           .hasData) {
                                                                         return Center(
@@ -2298,7 +2322,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             child:
                                                                                 CircularProgressIndicator(
                                                                               valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                Color(0x00F9CAC6),
+                                                                                Color(0xFFCD8882),
                                                                               ),
                                                                             ),
                                                                           ),
@@ -2586,6 +2610,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                   builder: (context,
                                                                       snapshot) {
                                                                     // Customize what your widget looks like when it's loading.
+                                                                    if (snapshot.hasError) {
+                                                                      return const AppErrorView();
+                                                                    }
                                                                     if (!snapshot
                                                                         .hasData) {
                                                                       return Center(
@@ -2599,23 +2626,12 @@ class _CartWidgetState extends State<CartWidget> {
                                                                               CircularProgressIndicator(
                                                                             valueColor:
                                                                                 AlwaysStoppedAnimation<Color>(
-                                                                              Color(0x00F9CAC6),
+                                                                              Color(0xFFCD8882),
                                                                             ),
                                                                           ),
                                                                         ),
                                                                       );
                                                                     }
-                                                                    List<UsersWithOrdersRow>
-                                                                        containerUsersWithOrdersRowList =
-                                                                        snapshot
-                                                                            .data!;
-
-                                                                    final containerUsersWithOrdersRow = containerUsersWithOrdersRowList
-                                                                            .isNotEmpty
-                                                                        ? containerUsersWithOrdersRowList
-                                                                            .first
-                                                                        : null;
-
                                                                     return Container(
                                                                       decoration:
                                                                           BoxDecoration(),
@@ -2623,14 +2639,17 @@ class _CartWidgetState extends State<CartWidget> {
                                                                           List<
                                                                               ConstantsRow>>(
                                                                         future:
-                                                                            ConstantsTable().querySingleRow(
+                                                                            AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                                                           queryFn: (q) =>
                                                                               q,
-                                                                        ),
+                                                                        )),
                                                                         builder:
                                                                             (context,
                                                                                 snapshot) {
                                                                           // Customize what your widget looks like when it's loading.
+                                                                          if (snapshot.hasError) {
+                                                                            return const AppErrorView();
+                                                                          }
                                                                           if (!snapshot
                                                                               .hasData) {
                                                                             return Center(
@@ -2639,7 +2658,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                 height: 10.0,
                                                                                 child: CircularProgressIndicator(
                                                                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                    Color(0x00F9CAC6),
+                                                                                    Color(0xFFCD8882),
                                                                                   ),
                                                                                 ),
                                                                               ),
@@ -2664,16 +2683,26 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             ),
                                                                             child:
                                                                                 FutureBuilder<List<ProductsWithDetailsRow>>(
-                                                                              future: ProductsWithDetailsTable().queryRows(
-                                                                                queryFn: (q) => q
-                                                                                    .eqOrNull(
-                                                                                      'status',
-                                                                                      ProductStatus.active.name,
-                                                                                    )
-                                                                                    .order('created_at'),
+                                                                              future: AppQueryCache.instance.getOrFetch(
+                                                                                'products_active_created',
+                                                                                () => ProductsWithDetailsTable().queryRows(
+                                                                                  queryFn: (q) => q
+                                                                                      .eqOrNull(
+                                                                                        'status',
+                                                                                        ProductStatus.active.name,
+                                                                                      )
+                                                                                      .order('created_at'),
+                                                                                ),
+                                                                                ttl: const Duration(minutes: 2),
                                                                               ),
                                                                               builder: (context, snapshot) {
                                                                                 // Customize what your widget looks like when it's loading.
+                                                                                if (snapshot.hasError) {
+                                                                                  return const AppErrorView();
+                                                                                }
+                                                                                if (snapshot.hasError) {
+                                                                                  return const AppErrorView();
+                                                                                }
                                                                                 if (!snapshot.hasData) {
                                                                                   return Center(
                                                                                     child: SizedBox(
@@ -2681,7 +2710,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                       height: 10.0,
                                                                                       child: CircularProgressIndicator(
                                                                                         valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                          Color(0x00F9CAC6),
+                                                                                          Color(0xFFCD8882),
                                                                                         ),
                                                                                       ),
                                                                                     ),
@@ -2745,7 +2774,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                               ),
                                                                                             );
                                                                                             FFAppState().addToCartItems(listViewProductsByCartProductsWithDetailsRow.id!);
-                                                                                            FFAppState().cartItemsCount = _model.cartItemsCount2!.firstOrNull!.cartItems!;
+                                                                                            FFAppState().cartItemsCount = (_model.cartItemsCount2?.firstOrNull?.cartItems ?? 0);
                                                                                             safeSetState(() {});
                                                                                             await showModalBottomSheet(
                                                                                               isScrollControlled: true,
@@ -2813,7 +2842,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                             ),
                                                                                           );
                                                                                           FFAppState().addToCartItems(listViewProductsByCartProductsWithDetailsRow.id!);
-                                                                                          FFAppState().cartItemsCount = _model.cartItemsCountGuestCart!.firstOrNull!.totalItems!;
+                                                                                          FFAppState().cartItemsCount = (_model.cartItemsCountGuestCart?.firstOrNull?.totalItems ?? 0);
                                                                                           safeSetState(() {});
                                                                                           await showModalBottomSheet(
                                                                                             isScrollControlled: true,
@@ -2870,7 +2899,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                             ),
                                                                                           );
                                                                                           FFAppState().removeFromCartItems(listViewProductsByCartProductsWithDetailsRow.id!);
-                                                                                          FFAppState().cartItemsCount = _model.cartItemsCount!.firstOrNull!.cartItems!;
+                                                                                          FFAppState().cartItemsCount = (_model.cartItemsCount?.firstOrNull?.cartItems ?? 0);
                                                                                           safeSetState(() {});
                                                                                         } else {
                                                                                           _model.cartItemsCountGuestCart2 = await GuestsWithDataTable().queryRows(
@@ -2880,7 +2909,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                             ),
                                                                                           );
                                                                                           FFAppState().removeFromCartItems(listViewProductsByCartProductsWithDetailsRow.id!);
-                                                                                          FFAppState().cartItemsCount = _model.cartItemsCountGuestCart2!.firstOrNull!.totalItems!;
+                                                                                          FFAppState().cartItemsCount = (_model.cartItemsCountGuestCart2?.firstOrNull?.totalItems ?? 0);
                                                                                           safeSetState(() {});
                                                                                         }
 
@@ -3160,6 +3189,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                 builder: (context,
                                                                     snapshot) {
                                                                   // Customize what your widget looks like when it's loading.
+                                                                  if (snapshot.hasError) {
+                                                                    return const AppErrorView();
+                                                                  }
                                                                   if (!snapshot
                                                                       .hasData) {
                                                                     return Center(
@@ -3173,23 +3205,12 @@ class _CartWidgetState extends State<CartWidget> {
                                                                             CircularProgressIndicator(
                                                                           valueColor:
                                                                               AlwaysStoppedAnimation<Color>(
-                                                                            Color(0x00F9CAC6),
+                                                                            Color(0xFFCD8882),
                                                                           ),
                                                                         ),
                                                                       ),
                                                                     );
                                                                   }
-                                                                  List<UsersWithOrdersRow>
-                                                                      containerUsersWithOrdersRowList =
-                                                                      snapshot
-                                                                          .data!;
-
-                                                                  final containerUsersWithOrdersRow = containerUsersWithOrdersRowList
-                                                                          .isNotEmpty
-                                                                      ? containerUsersWithOrdersRowList
-                                                                          .first
-                                                                      : null;
-
                                                                   return Container(
                                                                     decoration:
                                                                         BoxDecoration(),
@@ -3206,6 +3227,9 @@ class _CartWidgetState extends State<CartWidget> {
                                                                           (context,
                                                                               snapshot) {
                                                                         // Customize what your widget looks like when it's loading.
+                                                                        if (snapshot.hasError) {
+                                                                          return const AppErrorView();
+                                                                        }
                                                                         if (!snapshot
                                                                             .hasData) {
                                                                           return Center(
@@ -3215,7 +3239,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                               height: 10.0,
                                                                               child: CircularProgressIndicator(
                                                                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                  Color(0x00F9CAC6),
+                                                                                  Color(0xFFCD8882),
                                                                                 ),
                                                                               ),
                                                                             ),
@@ -3242,17 +3266,27 @@ class _CartWidgetState extends State<CartWidget> {
                                                                           child:
                                                                               FutureBuilder<List<ProductsWithDetailsRow>>(
                                                                             future:
-                                                                                ProductsWithDetailsTable().queryRows(
-                                                                              queryFn: (q) => q
-                                                                                  .eqOrNull(
-                                                                                    'status',
-                                                                                    ProductStatus.active.name,
-                                                                                  )
-                                                                                  .order('created_at'),
+                                                                                AppQueryCache.instance.getOrFetch(
+                                                                              'products_active_created',
+                                                                              () => ProductsWithDetailsTable().queryRows(
+                                                                                queryFn: (q) => q
+                                                                                    .eqOrNull(
+                                                                                      'status',
+                                                                                      ProductStatus.active.name,
+                                                                                    )
+                                                                                    .order('created_at'),
+                                                                              ),
+                                                                              ttl: const Duration(minutes: 2),
                                                                             ),
                                                                             builder:
                                                                                 (context, snapshot) {
                                                                               // Customize what your widget looks like when it's loading.
+                                                                              if (snapshot.hasError) {
+                                                                                return const AppErrorView();
+                                                                              }
+                                                                              if (snapshot.hasError) {
+                                                                                return const AppErrorView();
+                                                                              }
                                                                               if (!snapshot.hasData) {
                                                                                 return Center(
                                                                                   child: SizedBox(
@@ -3260,7 +3294,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                     height: 10.0,
                                                                                     child: CircularProgressIndicator(
                                                                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                                                                        Color(0x00F9CAC6),
+                                                                                        Color(0xFFCD8882),
                                                                                       ),
                                                                                     ),
                                                                                   ),
@@ -3324,7 +3358,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                             ),
                                                                                           );
                                                                                           FFAppState().addToCartItems(listViewProductsWithDetailsRow.id!);
-                                                                                          FFAppState().cartItemsCount = _model.cartItemsCountEmptyCart!.firstOrNull!.cartItems!;
+                                                                                          FFAppState().cartItemsCount = (_model.cartItemsCountEmptyCart?.firstOrNull?.cartItems ?? 0);
                                                                                           safeSetState(() {});
                                                                                           await showModalBottomSheet(
                                                                                             isScrollControlled: true,
@@ -3392,7 +3426,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                           ),
                                                                                         );
                                                                                         FFAppState().addToCartItems(listViewProductsWithDetailsRow.id!);
-                                                                                        FFAppState().cartItemsCount = _model.cartItemsCountGuestCartEmpty!.firstOrNull!.totalItems!;
+                                                                                        FFAppState().cartItemsCount = (_model.cartItemsCountGuestCartEmpty?.firstOrNull?.totalItems ?? 0);
                                                                                         safeSetState(() {});
                                                                                         await showModalBottomSheet(
                                                                                           isScrollControlled: true,
@@ -3449,7 +3483,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                           ),
                                                                                         );
                                                                                         FFAppState().removeFromCartItems(listViewProductsWithDetailsRow.id!);
-                                                                                        FFAppState().cartItemsCount = _model.cartItemsCountEmptyStateRemove!.firstOrNull!.cartItems!;
+                                                                                        FFAppState().cartItemsCount = (_model.cartItemsCountEmptyStateRemove?.firstOrNull?.cartItems ?? 0);
                                                                                         safeSetState(() {});
                                                                                       } else {
                                                                                         _model.cartItemsCountGuestCartEmptyRemove = await GuestsWithDataTable().queryRows(
@@ -3459,7 +3493,7 @@ class _CartWidgetState extends State<CartWidget> {
                                                                                           ),
                                                                                         );
                                                                                         FFAppState().removeFromCartItems(listViewProductsWithDetailsRow.id!);
-                                                                                        FFAppState().cartItemsCount = _model.cartItemsCountGuestCartEmptyRemove!.firstOrNull!.totalItems!;
+                                                                                        FFAppState().cartItemsCount = (_model.cartItemsCountGuestCartEmptyRemove?.firstOrNull?.totalItems ?? 0);
                                                                                         safeSetState(() {});
                                                                                       }
 

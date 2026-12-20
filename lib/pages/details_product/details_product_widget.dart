@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/shared/index.dart';
 import '/success/suc_element/suc_element_widget.dart';
 import '/success/suc_product_in_cart/suc_product_in_cart_widget.dart';
 import '/warning/warn_element_button/warn_element_button_widget.dart';
@@ -66,20 +67,16 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                 widget.productID,
               ),
         );
-        _model.count = _model.cartItems!.firstOrNull!.count!;
-        _model.cartItem = _model.cartItems?.firstOrNull;
-        _model.sumPosition = _model.cartItems!.firstOrNull!.sumPosition!;
-        _model.sumPositionFullprice =
-            _model.cartItems!.firstOrNull!.sumPositionFull!;
-        _model.sumPositionRub = _model.cartItems?.firstOrNull?.sumPositionCur;
-        _model.sumPosFullRub = _model.cartItems?.firstOrNull?.sumPosFullCur;
-        if (_model.cartItem != null) {
-          _model.sumPosition = _model.cartItems!.firstOrNull!.sumPosition!;
+        final firstCartItem = _model.cartItems?.firstOrNull;
+        _model.cartItem = firstCartItem;
+        if (firstCartItem != null) {
+          _model.count = firstCartItem.count ?? 1;
+          _model.sumPosition = firstCartItem.sumPosition ?? 0.0;
           _model.sumPositionFullprice = double.parse(
-              (_model.count * (_model.cartItems!.firstOrNull!.priceFull!))
+              (_model.count * (firstCartItem.priceFull ?? 0.0))
                   .toStringAsFixed(2));
-          _model.sumPositionRub = _model.cartItems?.firstOrNull?.sumPositionCur;
-          _model.sumPosFullRub = _model.cartItems?.firstOrNull?.sumPosFullCur;
+          _model.sumPositionRub = firstCartItem.sumPositionCur;
+          _model.sumPosFullRub = firstCartItem.sumPosFullCur;
         }
       }
       _model.currentVersion = await actions.getCurrentVersion();
@@ -219,6 +216,9 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                     .future,
                 builder: (context, snapshot) {
                   // Customize what your widget looks like when it's loading.
+                  if (snapshot.hasError) {
+                    return const AppErrorView();
+                  }
                   if (!snapshot.hasData) {
                     return Center(
                       child: SizedBox(
@@ -226,7 +226,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                         height: 10.0,
                         child: CircularProgressIndicator(
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0x00F9CAC6),
+                            Color(0xFFCD8882),
                           ),
                         ),
                       ),
@@ -260,11 +260,17 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                   child: AuthUserStreamWidget(
                                     builder: (context) =>
                                         FutureBuilder<List<ConstantsRow>>(
-                                      future: ConstantsTable().querySingleRow(
+                                      future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                         queryFn: (q) => q,
-                                      ),
+                                      )),
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
                                         if (!snapshot.hasData) {
                                           return Center(
                                             child: SizedBox(
@@ -274,7 +280,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                 valueColor:
                                                     AlwaysStoppedAnimation<
                                                         Color>(
-                                                  Color(0x00F9CAC6),
+                                                  Color(0xFFCD8882),
                                                 ),
                                               ),
                                             ),
@@ -495,22 +501,20 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                             alignment:
                                                                 AlignmentDirectional(
                                                                     0.0, 0.0),
-                                                            child: ClipRRect(
+                                                            child:
+                                                                AppNetworkImage(
+                                                              imageUrl:
+                                                                  imageItem,
+                                                              width: MediaQuery.sizeOf(
+                                                                          context)
+                                                                      .width *
+                                                                  1.0,
+                                                              height: 374.0,
+                                                              fit: BoxFit.cover,
                                                               borderRadius:
                                                                   BorderRadius
                                                                       .circular(
                                                                           1.0),
-                                                              child:
-                                                                  Image.network(
-                                                                imageItem,
-                                                                width: MediaQuery.sizeOf(
-                                                                            context)
-                                                                        .width *
-                                                                    1.0,
-                                                                height: 374.0,
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                              ),
                                                             ),
                                                           ),
                                                           Row(
@@ -803,6 +807,12 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                             ),
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
                                               if (!snapshot.hasData) {
                                                 return Center(
                                                   child: SizedBox(
@@ -813,23 +823,12 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                       valueColor:
                                                           AlwaysStoppedAnimation<
                                                               Color>(
-                                                        Color(0x00F9CAC6),
+                                                        Color(0xFFCD8882),
                                                       ),
                                                     ),
                                                   ),
                                                 );
                                               }
-                                              List<ProductsWithDetailsRow>
-                                                  containerProductsWithDetailsRowList =
-                                                  snapshot.data!;
-
-                                              final containerProductsWithDetailsRow =
-                                                  containerProductsWithDetailsRowList
-                                                          .isNotEmpty
-                                                      ? containerProductsWithDetailsRowList
-                                                          .first
-                                                      : null;
-
                                               return InkWell(
                                                 splashColor: Colors.transparent,
                                                 focusColor: Colors.transparent,
@@ -869,18 +868,17 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                       mainAxisSize:
                                                           MainAxisSize.max,
                                                       children: [
-                                                        ClipRRect(
+                                                        AppNetworkImage(
+                                                          imageUrl:
+                                                              productProductsWithDetailsRow
+                                                                  ?.photo,
+                                                          width: 34.0,
+                                                          height: 34.0,
+                                                          fit: BoxFit.cover,
                                                           borderRadius:
                                                               BorderRadius
                                                                   .circular(
                                                                       1.0),
-                                                          child: Image.network(
-                                                            productProductsWithDetailsRow!
-                                                                .photo!,
-                                                            width: 34.0,
-                                                            height: 34.0,
-                                                            fit: BoxFit.cover,
-                                                          ),
                                                         ),
                                                         Container(
                                                           decoration:
@@ -900,7 +898,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                           0.0),
                                                                   child: Text(
                                                                     productProductsWithDetailsRow
-                                                                        .color!,
+                                                                        ?.color ?? '',
                                                                     maxLines: 1,
                                                                     style: FlutterFlowTheme.of(
                                                                             context)
@@ -908,7 +906,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                         .override(
                                                                           fontFamily:
                                                                               FlutterFlowTheme.of(context).bodySmallFamily,
-                                                                          color: productProductsWithDetailsRow.id == widget.productID
+                                                                          color: productProductsWithDetailsRow?.id == widget.productID
                                                                               ? FlutterFlowTheme.of(context).secondaryBackground
                                                                               : FlutterFlowTheme.of(context).primaryText,
                                                                           fontSize:
@@ -957,6 +955,12 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                             ),
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
+                                              if (snapshot.hasError) {
+                                                return const AppErrorView();
+                                              }
                                               if (!snapshot.hasData) {
                                                 return Center(
                                                   child: SizedBox(
@@ -967,7 +971,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                       valueColor:
                                                           AlwaysStoppedAnimation<
                                                               Color>(
-                                                        Color(0x00F9CAC6),
+                                                        Color(0xFFCD8882),
                                                       ),
                                                     ),
                                                   ),
@@ -2318,6 +2322,12 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                 ),
                                 builder: (context, snapshot) {
                                   // Customize what your widget looks like when it's loading.
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
                                   if (!snapshot.hasData) {
                                     return Center(
                                       child: SizedBox(
@@ -2326,7 +2336,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                         child: CircularProgressIndicator(
                                           valueColor:
                                               AlwaysStoppedAnimation<Color>(
-                                            Color(0x00F9CAC6),
+                                            Color(0xFFCD8882),
                                           ),
                                         ),
                                       ),
@@ -2342,11 +2352,17 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                           .primaryBackground,
                                     ),
                                     child: FutureBuilder<List<ConstantsRow>>(
-                                      future: ConstantsTable().querySingleRow(
+                                      future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                         queryFn: (q) => q,
-                                      ),
+                                      )),
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
                                         if (!snapshot.hasData) {
                                           return Center(
                                             child: SizedBox(
@@ -2356,7 +2372,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                 valueColor:
                                                     AlwaysStoppedAnimation<
                                                         Color>(
-                                                  Color(0x00F9CAC6),
+                                                  Color(0xFFCD8882),
                                                 ),
                                               ),
                                             ),
@@ -2447,7 +2463,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                   return Padding(
                                                                                     padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 0.0, 0.0),
                                                                                     child: Text(
-                                                                                      valueOrDefault(currentUserDocument?.countryIso, '') == 'RU' ? '${functions.priceToInt(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.proSumCur!).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSum)} BYN',
+                                                                                      valueOrDefault(currentUserDocument?.countryIso, '') == 'RU' ? '${functions.priceToInt(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSumCur ?? 0.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSum)} BYN',
                                                                                       maxLines: 1,
                                                                                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                             fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
@@ -2467,7 +2483,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       children: [
                                                                                         AuthUserStreamWidget(
                                                                                           builder: (context) => Text(
-                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.sumPosFullCur!, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPositionFull)} BYN',
+                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPosFullCur ?? 0.0, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPositionFull)} BYN',
                                                                                             maxLines: 1,
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                   fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
@@ -2481,7 +2497,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                         ),
                                                                                         AuthUserStreamWidget(
                                                                                           builder: (context) => Text(
-                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.sumPositionCur!, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPosition)} BYN',
+                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPositionCur ?? 0.0, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPosition)} BYN',
                                                                                             maxLines: 1,
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                   fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
@@ -2509,7 +2525,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                     builder: (context) {
                                                                                       if (valueOrDefault<bool>(currentUserDocument?.pro, false) == true) {
                                                                                         return Text(
-                                                                                          valueOrDefault(currentUserDocument?.countryIso, '') == 'RU' ? '${functions.priceToInt(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.proSumCur!).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSum)} BYN',
+                                                                                          valueOrDefault(currentUserDocument?.countryIso, '') == 'RU' ? '${functions.priceToInt(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSumCur ?? 0.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.proSum)} BYN',
                                                                                           maxLines: 1,
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                 font: GoogleFonts.manrope(
@@ -2524,7 +2540,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       } else {
                                                                                         return AuthUserStreamWidget(
                                                                                           builder: (context) => Text(
-                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.sumPositionCur!, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPosition)} BYN',
+                                                                                            (valueOrDefault(currentUserDocument?.countryIso, '') == 'RU') || (FFAppState().selectedCountry.isoCode == 'RU') ? '${functions.getRoublePrice(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPositionCur ?? 0.0, 1.0).toString()} ₽' : '${functions.formatDelivery(cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.sumPosition)} BYN',
                                                                                             maxLines: 1,
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                   font: GoogleFonts.manrope(
@@ -2583,8 +2599,8 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                 _model.count = _model.count + -1;
                                                                                 _model.sumPosition = (productProductsWithDetailsRow.discountPrice!) * _model.count;
                                                                                 _model.sumPositionFullprice = (productProductsWithDetailsRow.priceBel!) * _model.count;
-                                                                                _model.sumPositionRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.priceCur!) * _model.count;
-                                                                                _model.sumPosFullRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.priceFullCur!) * _model.count;
+                                                                                _model.sumPositionRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.priceCur ?? 0.0) * _model.count;
+                                                                                _model.sumPosFullRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.priceFullCur ?? 0.0) * _model.count;
                                                                                 await CartItemsTable().update(
                                                                                   data: {
                                                                                     'count': _model.count,
@@ -2606,7 +2622,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       currentUserUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCount16!.firstOrNull!.cartItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCount16?.firstOrNull?.cartItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 } else {
                                                                                   _model.cartItemsCountGuestMinus = await GuestsWithDataTable().queryRows(
@@ -2615,7 +2631,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       FFAppState().guestUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCountGuestMinus!.firstOrNull!.totalItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCountGuestMinus?.firstOrNull?.totalItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 }
                                                                               } else {
@@ -2645,7 +2661,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       currentUserUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCount17!.firstOrNull!.cartItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCount17?.firstOrNull?.cartItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 } else {
                                                                                   _model.cartItemsCountGuestRemove = await GuestsWithDataTable().queryRows(
@@ -2654,7 +2670,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       FFAppState().guestUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCountGuestRemove!.firstOrNull!.totalItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCountGuestRemove?.firstOrNull?.totalItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 }
                                                                               }
@@ -2692,8 +2708,8 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                 _model.count = _model.count + 1;
                                                                                 _model.sumPosition = double.parse((_model.count * (productProductsWithDetailsRow.discountPrice!)).toStringAsFixed(2));
                                                                                 _model.sumPositionFullprice = double.parse((_model.count * (productProductsWithDetailsRow.priceBel!)).toStringAsFixed(2));
-                                                                                _model.sumPositionRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.priceCur!) * _model.count;
-                                                                                _model.sumPosFullRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull!.priceFullCur!) * _model.count;
+                                                                                _model.sumPositionRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.priceCur ?? 0.0) * _model.count;
+                                                                                _model.sumPosFullRub = (cartItemsCartItemsDetailsRowList.where((e) => e.productId == widget.productID).toList().firstOrNull?.priceFullCur ?? 0.0) * _model.count;
                                                                                 await CartItemsTable().update(
                                                                                   data: {
                                                                                     'count': _model.count,
@@ -2715,7 +2731,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       currentUserUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCount15!.firstOrNull!.cartItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCount15?.firstOrNull?.cartItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 } else {
                                                                                   _model.cartItemsCountGuestAdd = await GuestsWithDataTable().queryRows(
@@ -2724,7 +2740,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                                       FFAppState().guestUid,
                                                                                     ),
                                                                                   );
-                                                                                  FFAppState().cartItemsCount = _model.cartItemsCountGuestAdd!.firstOrNull!.totalItems!;
+                                                                                  FFAppState().cartItemsCount = (_model.cartItemsCountGuestAdd?.firstOrNull?.totalItems ?? 0);
                                                                                   safeSetState(() {});
                                                                                 }
                                                                               } else {
@@ -3450,6 +3466,9 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                             builder: (context,
                                                                 snapshot) {
                                                               // Customize what your widget looks like when it's loading.
+                                                              if (snapshot.hasError) {
+                                                                return const AppErrorView();
+                                                              }
                                                               if (!snapshot
                                                                   .hasData) {
                                                                 return Center(
@@ -3463,8 +3482,7 @@ class _DetailsProductWidgetState extends State<DetailsProductWidget> {
                                                                       valueColor:
                                                                           AlwaysStoppedAnimation<
                                                                               Color>(
-                                                                        Color(
-                                                                            0x00F9CAC6),
+                                                                        Color(0xFFCD8882),
                                                                       ),
                                                                     ),
                                                                   ),

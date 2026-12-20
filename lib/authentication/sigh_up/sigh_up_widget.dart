@@ -18,6 +18,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'sigh_up_model.dart';
+import '/shared/index.dart';
 export 'sigh_up_model.dart';
 
 class SighUpWidget extends StatefulWidget {
@@ -110,7 +111,6 @@ class _SighUpWidgetState extends State<SighUpWidget> {
           body: SafeArea(
             top: true,
             child: Container(
-              height: MediaQuery.sizeOf(context).height * 0.89,
               decoration: BoxDecoration(),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
@@ -139,7 +139,6 @@ class _SighUpWidgetState extends State<SighUpWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 32.0, 0.0, 0.0),
                         child: Container(
-                          height: MediaQuery.sizeOf(context).height * 0.57,
                           decoration: BoxDecoration(),
                           child: Column(
                             mainAxisSize: MainAxisSize.max,
@@ -775,17 +774,12 @@ class _SighUpWidgetState extends State<SighUpWidget> {
                                                         _model.checkboxValue =
                                                             newValue!);
                                                   },
-                                                  side: (FlutterFlowTheme.of(
-                                                                  context)
-                                                              .secondaryOld !=
-                                                          null)
-                                                      ? BorderSide(
-                                                          width: 2,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .secondaryOld,
-                                                        )
-                                                      : null,
+                                                  side: BorderSide(
+                                                    width: 2,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .secondaryOld,
+                                                  ),
                                                   activeColor:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -955,11 +949,14 @@ class _SighUpWidgetState extends State<SighUpWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 16.0),
                             child: FutureBuilder<List<ConstantsRow>>(
-                              future: ConstantsTable().querySingleRow(
+                              future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                                 queryFn: (q) => q,
-                              ),
+                              )),
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -968,7 +965,7 @@ class _SighUpWidgetState extends State<SighUpWidget> {
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),

@@ -90,11 +90,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? HomeWidget() : LoadingWidget(),
         ),
         FFRoute(
-          name: HomeOldWidget.routeName,
-          path: HomeOldWidget.routePath,
-          builder: (context, params) => HomeOldWidget(),
-        ),
-        FFRoute(
           name: EndSignupWidget.routeName,
           path: EndSignupWidget.routePath,
           builder: (context, params) => EndSignupWidget(),
@@ -367,11 +362,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: MakingOrderCopyWidget.routeName,
-          path: MakingOrderCopyWidget.routePath,
-          builder: (context, params) => MakingOrderCopyWidget(),
-        ),
-        FFRoute(
           name: SuccessProWidget.routeName,
           path: SuccessProWidget.routePath,
           builder: (context, params) => SuccessProWidget(
@@ -387,39 +377,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => SelectPromoWidget(),
         ),
         FFRoute(
-          name: DetailsOrderCopyWidget.routeName,
-          path: DetailsOrderCopyWidget.routePath,
-          builder: (context, params) => DetailsOrderCopyWidget(
-            orderRow: params.getParam<OrdersWithDataRow>(
-              'orderRow',
-              ParamType.SupabaseRow,
-            ),
-          ),
-        ),
-        FFRoute(
-          name: DetailsOrderCopy2Widget.routeName,
-          path: DetailsOrderCopy2Widget.routePath,
-          builder: (context, params) => DetailsOrderCopy2Widget(
-            orderRow: params.getParam<OrdersWithDataRow>(
-              'orderRow',
-              ParamType.SupabaseRow,
-            ),
-          ),
-        ),
-        FFRoute(
-          name: ListProductsApiWidget.routeName,
-          path: ListProductsApiWidget.routePath,
-          builder: (context, params) => ListProductsApiWidget(),
-        ),
-        FFRoute(
           name: QRcodeWidget.routeName,
           path: QRcodeWidget.routePath,
           builder: (context, params) => QRcodeWidget(),
-        ),
-        FFRoute(
-          name: ListOrdersCopyWidget.routeName,
-          path: ListOrdersCopyWidget.routePath,
-          builder: (context, params) => ListOrdersCopyWidget(),
         ),
         FFRoute(
           name: SettingsWidget.routeName,
@@ -450,29 +410,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => HomeWidget(),
         ),
         FFRoute(
-          name: CartCopyWidget.routeName,
-          path: CartCopyWidget.routePath,
-          builder: (context, params) => CartCopyWidget(
-            isFavorite: params.getParam(
-              'isFavorite',
-              ParamType.bool,
-            ),
-          ),
-        ),
-        FFRoute(
           name: SelectPromoNewWidget.routeName,
           path: SelectPromoNewWidget.routePath,
           builder: (context, params) => SelectPromoNewWidget(),
-        ),
-        FFRoute(
-          name: CartCopy2Widget.routeName,
-          path: CartCopy2Widget.routePath,
-          builder: (context, params) => CartCopy2Widget(
-            isFavorite: params.getParam(
-              'isFavorite',
-              ParamType.bool,
-            ),
-          ),
         ),
         FFRoute(
           name: ListProductsBannersWidget.routeName,
@@ -521,11 +461,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => CartGiftWidget(),
         ),
         FFRoute(
-          name: CartGiftOldWidget.routeName,
-          path: CartGiftOldWidget.routePath,
-          builder: (context, params) => CartGiftOldWidget(),
-        ),
-        FFRoute(
           name: DetailsDeliveryWidget.routeName,
           path: DetailsDeliveryWidget.routePath,
           builder: (context, params) => DetailsDeliveryWidget(
@@ -565,42 +500,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: DetailsProductOldWidget.routeName,
-          path: DetailsProductOldWidget.routePath,
-          builder: (context, params) => DetailsProductOldWidget(
-            productID: params.getParam(
-              'productID',
-              ParamType.int,
-            ),
-          ),
-        ),
-        FFRoute(
           name: ListNotificationsWidget.routeName,
           path: ListNotificationsWidget.routePath,
           builder: (context, params) => ListNotificationsWidget(),
-        ),
-        FFRoute(
-          name: CartGiftCopyWidget.routeName,
-          path: CartGiftCopyWidget.routePath,
-          builder: (context, params) => CartGiftCopyWidget(),
-        ),
-        FFRoute(
-          name: PaymentYouKassaCopyWidget.routeName,
-          path: PaymentYouKassaCopyWidget.routePath,
-          builder: (context, params) => PaymentYouKassaCopyWidget(
-            paymentUrl: params.getParam(
-              'paymentUrl',
-              ParamType.String,
-            ),
-            orderID: params.getParam(
-              'orderID',
-              ParamType.int,
-            ),
-            orderType: params.getParam(
-              'orderType',
-              ParamType.String,
-            ),
-          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

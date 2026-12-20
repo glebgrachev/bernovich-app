@@ -95,17 +95,18 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
             child: Visibility(
               visible: responsiveVisibility(
                 context: context,
-                tablet: false,
-                tabletLandscape: false,
-                desktop: false,
+                tablet: true,
+                tabletLandscape: true,
+                desktop: true,
               ),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).primaryBackground,
-                ),
-                child: Padding(
-                  padding:
-                      EdgeInsetsDirectional.fromSTEB(16.0, 200.0, 16.0, 0.0),
+              child: SingleChildScrollView(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: FlutterFlowTheme.of(context).primaryBackground,
+                  ),
+                  child: Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(16.0, 120.0, 16.0, 24.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -342,6 +343,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                     ],
                   ),
                 ),
+              ),
               ),
             ),
           ),

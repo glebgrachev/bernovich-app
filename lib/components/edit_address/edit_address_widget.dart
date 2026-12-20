@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'edit_address_model.dart';
+import '/shared/index.dart';
 export 'edit_address_model.dart';
 
 class EditAddressWidget extends StatefulWidget {
@@ -99,11 +100,14 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
               child: Stack(
                 children: [
                   FutureBuilder<List<ConstantsRow>>(
-                    future: ConstantsTable().querySingleRow(
+                    future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                       queryFn: (q) => q,
-                    ),
+                    )),
                     builder: (context, snapshot) {
                       // Customize what your widget looks like when it's loading.
+                      if (snapshot.hasError) {
+                        return const AppErrorView();
+                      }
                       if (!snapshot.hasData) {
                         return Center(
                           child: SizedBox(
@@ -111,18 +115,12 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                             height: 10.0,
                             child: CircularProgressIndicator(
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                Color(0x00F9CAC6),
+                                Color(0xFFCD8882),
                               ),
                             ),
                           ),
                         );
                       }
-                      List<ConstantsRow> mobConstantsRowList = snapshot.data!;
-
-                      final mobConstantsRow = mobConstantsRowList.isNotEmpty
-                          ? mobConstantsRowList.first
-                          : null;
-
                       return Container(
                         decoration: BoxDecoration(
                           color: FlutterFlowTheme.of(context).primaryBackground,
@@ -1858,6 +1856,12 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                         ),
                                         builder: (context, snapshot) {
                                           // Customize what your widget looks like when it's loading.
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
                                           if (!snapshot.hasData) {
                                             return Center(
                                               child: SizedBox(
@@ -1868,15 +1872,12 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                   valueColor:
                                                       AlwaysStoppedAnimation<
                                                           Color>(
-                                                    Color(0x00F9CAC6),
+                                                    Color(0xFFCD8882),
                                                   ),
                                                 ),
                                               ),
                                             );
                                           }
-                                          List<AddressesRow>
-                                              containerAddressesRowList =
-                                              snapshot.data!;
 
                                           return Container(
                                             decoration: BoxDecoration(
@@ -1921,8 +1922,6 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
                                                     if (!(_model.textFieldStreetTextController
@@ -1952,8 +1951,6 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
                                                     if (!(_model.textFieldPostCodeTextController
@@ -1983,8 +1980,6 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
                                                     if (_model.textFieldHouseTextController
@@ -2110,8 +2105,6 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                       ).then((value) =>
                                                           safeSetState(() {}));
 
-                                                      if (_shouldSetState)
-                                                        safeSetState(() {});
                                                       return;
                                                     }
 
@@ -2186,6 +2179,12 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                         ),
                                         builder: (context, snapshot) {
                                           // Customize what your widget looks like when it's loading.
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
+                                          if (snapshot.hasError) {
+                                            return const AppErrorView();
+                                          }
                                           if (!snapshot.hasData) {
                                             return Center(
                                               child: SizedBox(
@@ -2196,16 +2195,12 @@ class _EditAddressWidgetState extends State<EditAddressWidget> {
                                                   valueColor:
                                                       AlwaysStoppedAnimation<
                                                           Color>(
-                                                    Color(0x00F9CAC6),
+                                                    Color(0xFFCD8882),
                                                   ),
                                                 ),
                                               ),
                                             );
                                           }
-                                          List<AddressesRow>
-                                              containerAddressesRowList =
-                                              snapshot.data!;
-
                                           return Container(
                                             decoration: BoxDecoration(
                                               color:

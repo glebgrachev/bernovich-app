@@ -8,6 +8,7 @@ import '/components/chip_payment_type/chip_payment_type_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/shared/index.dart';
 import '/success/suc_element/suc_element_widget.dart';
 import '/success/suc_element_action/suc_element_action_widget.dart';
 import '/warning/warn_element_button/warn_element_button_widget.dart';
@@ -121,11 +122,14 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
             child: Stack(
               children: [
                 FutureBuilder<List<ConstantsRow>>(
-                  future: ConstantsTable().querySingleRow(
+                  future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                     queryFn: (q) => q,
-                  ),
+                  )),
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
+                    if (snapshot.hasError) {
+                      return const AppErrorView();
+                    }
                     if (!snapshot.hasData) {
                       return Center(
                         child: SizedBox(
@@ -133,7 +137,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                           height: 10.0,
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              Color(0x00F9CAC6),
+                              Color(0xFFCD8882),
                             ),
                           ),
                         ),
@@ -280,6 +284,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                 ),
                                 builder: (context, snapshot) {
                                   // Customize what your widget looks like when it's loading.
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
                                   if (!snapshot.hasData) {
                                     return Center(
                                       child: SizedBox(
@@ -288,7 +298,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                         child: CircularProgressIndicator(
                                           valueColor:
                                               AlwaysStoppedAnimation<Color>(
-                                            Color(0x00F9CAC6),
+                                            Color(0xFFCD8882),
                                           ),
                                         ),
                                       ),
@@ -317,16 +327,14 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                             color: FlutterFlowTheme.of(context)
                                                 .accent2,
                                           ),
-                                          child: ClipRRect(
+                                          child: AppNetworkImage(
+                                            imageUrl:
+                                                rowCartItemsDetailsRow.cover,
+                                            width: 77.0,
+                                            height: 85.0,
+                                            fit: BoxFit.cover,
                                             borderRadius:
                                                 BorderRadius.circular(1.0),
-                                            child: Image.network(
-                                              rowCartItemsDetailsRow.cover!,
-                                              width: 77.0,
-                                              height: 85.0,
-                                              fit: BoxFit.cover,
-                                              alignment: Alignment(0.0, 0.0),
-                                            ),
                                           ),
                                         );
                                       }).divide(SizedBox(width: 20.0)),
@@ -500,6 +508,9 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                         builder: (context,
                                                             snapshot) {
                                                           // Customize what your widget looks like when it's loading.
+                                                          if (snapshot.hasError) {
+                                                            return const AppErrorView();
+                                                          }
                                                           if (!snapshot
                                                               .hasData) {
                                                             return Center(
@@ -511,8 +522,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                                   valueColor:
                                                                       AlwaysStoppedAnimation<
                                                                           Color>(
-                                                                    Color(
-                                                                        0x00F9CAC6),
+                                                                    Color(0xFFCD8882),
                                                                   ),
                                                                 ),
                                                               ),
@@ -705,6 +715,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                       builder:
                                                           (context, snapshot) {
                                                         // Customize what your widget looks like when it's loading.
+                                                        if (snapshot.hasError) {
+                                                          return const AppErrorView();
+                                                        }
+                                                        if (snapshot.hasError) {
+                                                          return const AppErrorView();
+                                                        }
                                                         if (!snapshot.hasData) {
                                                           return Center(
                                                             child: SizedBox(
@@ -715,16 +731,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                                 valueColor:
                                                                     AlwaysStoppedAnimation<
                                                                         Color>(
-                                                                  Color(
-                                                                      0x00F9CAC6),
+                                                                  Color(0xFFCD8882),
                                                                 ),
                                                               ),
                                                             ),
                                                           );
                                                         }
-                                                        List<AddressesRow>
-                                                            addressAddressesRowList =
-                                                            snapshot.data!;
 
                                                         return Container(
                                                           decoration:
@@ -1251,6 +1263,9 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                             builder: (context,
                                                                 snapshot) {
                                                               // Customize what your widget looks like when it's loading.
+                                                              if (snapshot.hasError) {
+                                                                return const AppErrorView();
+                                                              }
                                                               if (!snapshot
                                                                   .hasData) {
                                                                 return Center(
@@ -1264,18 +1279,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                                       valueColor:
                                                                           AlwaysStoppedAnimation<
                                                                               Color>(
-                                                                        Color(
-                                                                            0x00F9CAC6),
+                                                                        Color(0xFFCD8882),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 );
                                                               }
-                                                              List<DeliveryRulesRow>
-                                                                  deliveryRulesDeliveryRulesRowList =
-                                                                  snapshot
-                                                                      .data!;
-
                                                               return Container(
                                                                 width: MediaQuery.sizeOf(
                                                                             context)
@@ -1579,11 +1588,14 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                   Align(
                     alignment: AlignmentDirectional(0.0, 0.0),
                     child: FutureBuilder<List<ConstantsRow>>(
-                      future: ConstantsTable().querySingleRow(
+                      future: AppQueryCache.instance.getOrFetch('constants_single', () => ConstantsTable().querySingleRow(
                         queryFn: (q) => q,
-                      ),
+                      )),
                       builder: (context, snapshot) {
                         // Customize what your widget looks like when it's loading.
+                        if (snapshot.hasError) {
+                          return const AppErrorView();
+                        }
                         if (!snapshot.hasData) {
                           return Center(
                             child: SizedBox(
@@ -1591,7 +1603,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                               height: 10.0,
                               child: CircularProgressIndicator(
                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                  Color(0x00F9CAC6),
+                                  Color(0xFFCD8882),
                                 ),
                               ),
                             ),
@@ -1629,6 +1641,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                     .future,
                                 builder: (context, snapshot) {
                                   // Customize what your widget looks like when it's loading.
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
                                   if (!snapshot.hasData) {
                                     return Center(
                                       child: SizedBox(
@@ -1637,7 +1655,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                         child: CircularProgressIndicator(
                                           valueColor:
                                               AlwaysStoppedAnimation<Color>(
-                                            Color(0x00F9CAC6),
+                                            Color(0xFFCD8882),
                                           ),
                                         ),
                                       ),
@@ -1730,9 +1748,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                             child: Container(
                                               decoration: BoxDecoration(),
                                               child: Visibility(
-                                                visible:
-                                                    FFAppState().sumDelivery !=
-                                                        null,
+                                                visible: true,
                                                 child: Row(
                                                   mainAxisSize:
                                                       MainAxisSize.max,
@@ -1913,6 +1929,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                   .future,
                                               builder: (context, snapshot) {
                                                 // Customize what your widget looks like when it's loading.
+                                                if (snapshot.hasError) {
+                                                  return const AppErrorView();
+                                                }
+                                                if (snapshot.hasError) {
+                                                  return const AppErrorView();
+                                                }
                                                 if (!snapshot.hasData) {
                                                   return Center(
                                                     child: SizedBox(
@@ -1923,7 +1945,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                         valueColor:
                                                             AlwaysStoppedAnimation<
                                                                 Color>(
-                                                          Color(0x00F9CAC6),
+                                                          Color(0xFFCD8882),
                                                         ),
                                                       ),
                                                     ),
@@ -1951,6 +1973,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                     builder:
                                                         (context, snapshot) {
                                                       // Customize what your widget looks like when it's loading.
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
                                                       if (!snapshot.hasData) {
                                                         return Center(
                                                           child: SizedBox(
@@ -1961,24 +1989,12 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                               valueColor:
                                                                   AlwaysStoppedAnimation<
                                                                       Color>(
-                                                                Color(
-                                                                    0x00F9CAC6),
+                                                                Color(0xFFCD8882),
                                                               ),
                                                             ),
                                                           ),
                                                         );
                                                       }
-                                                      List<AdminDataRow>
-                                                          adminAdminDataRowList =
-                                                          snapshot.data!;
-
-                                                      final adminAdminDataRow =
-                                                          adminAdminDataRowList
-                                                                  .isNotEmpty
-                                                              ? adminAdminDataRowList
-                                                                  .first
-                                                              : null;
-
                                                       return InkWell(
                                                         splashColor:
                                                             Colors.transparent,
@@ -2034,9 +2050,6 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                                 safeSetState(
                                                                     () {}));
 
-                                                            if (_shouldSetState)
-                                                              safeSetState(
-                                                                  () {});
                                                             return;
                                                           }
                                                           if (loggedIn) {

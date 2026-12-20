@@ -22,6 +22,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_products_banners_model.dart';
+import '/shared/index.dart';
 export 'list_products_banners_model.dart';
 
 class ListProductsBannersWidget extends StatefulWidget {
@@ -172,6 +173,9 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                               ),
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -180,15 +184,12 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),
                                   );
                                 }
-                                List<WaitlistDetailsRow>
-                                    waitlistWaitlistDetailsRowList =
-                                    snapshot.data!;
 
                                 return Container(
                                   decoration: BoxDecoration(),
@@ -213,6 +214,12 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                           .future,
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
+                                        if (snapshot.hasError) {
+                                          return const AppErrorView();
+                                        }
                                         if (!snapshot.hasData) {
                                           return Center(
                                             child: SizedBox(
@@ -222,7 +229,7 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                                 valueColor:
                                                     AlwaysStoppedAnimation<
                                                         Color>(
-                                                  Color(0x00F9CAC6),
+                                                  Color(0xFFCD8882),
                                                 ),
                                               ),
                                             ),
@@ -252,6 +259,12 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                               ),
                                               builder: (context, snapshot) {
                                                 // Customize what your widget looks like when it's loading.
+                                                if (snapshot.hasError) {
+                                                  return const AppErrorView();
+                                                }
+                                                if (snapshot.hasError) {
+                                                  return const AppErrorView();
+                                                }
                                                 if (!snapshot.hasData) {
                                                   return Center(
                                                     child: SizedBox(
@@ -262,7 +275,7 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                                         valueColor:
                                                             AlwaysStoppedAnimation<
                                                                 Color>(
-                                                          Color(0x00F9CAC6),
+                                                          Color(0xFFCD8882),
                                                         ),
                                                       ),
                                                     ),
@@ -303,6 +316,12 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                                     builder:
                                                         (context, snapshot) {
                                                       // Customize what your widget looks like when it's loading.
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
+                                                      if (snapshot.hasError) {
+                                                        return const AppErrorView();
+                                                      }
                                                       if (!snapshot.hasData) {
                                                         return Center(
                                                           child: SizedBox(
@@ -313,8 +332,7 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                                               valueColor:
                                                                   AlwaysStoppedAnimation<
                                                                       Color>(
-                                                                Color(
-                                                                    0x00F9CAC6),
+                                                                Color(0xFFCD8882),
                                                               ),
                                                             ),
                                                           ),
@@ -1252,11 +1270,17 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                     .secondaryBackground,
                               ),
                               child: FutureBuilder<List<BannersRow>>(
-                                future: BannersTable().queryRows(
+                                future: AppQueryCache.instance.getOrFetch('banners_all', () => BannersTable().queryRows(
                                   queryFn: (q) => q,
-                                ),
+                                )),
                                 builder: (context, snapshot) {
                                   // Customize what your widget looks like when it's loading.
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
+                                  if (snapshot.hasError) {
+                                    return const AppErrorView();
+                                  }
                                   if (!snapshot.hasData) {
                                     return Center(
                                       child: SizedBox(
@@ -1265,7 +1289,7 @@ class _ListProductsBannersWidgetState extends State<ListProductsBannersWidget> {
                                         child: CircularProgressIndicator(
                                           valueColor:
                                               AlwaysStoppedAnimation<Color>(
-                                            Color(0x00F9CAC6),
+                                            Color(0xFFCD8882),
                                           ),
                                         ),
                                       ),

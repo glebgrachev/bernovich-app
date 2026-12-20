@@ -31,8 +31,8 @@ class _LoadingWidgetState extends State<LoadingWidget> {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await actions.lockOrientation();
-
-      context.pushNamed(LocationWidget.routeName);
+      if (!mounted) return;
+      context.goNamed(LocationWidget.routeName);
     });
   }
 
@@ -55,23 +55,11 @@ class _LoadingWidgetState extends State<LoadingWidget> {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-        body: Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Container(
-              width: MediaQuery.sizeOf(context).width * 1.0,
-              height: MediaQuery.sizeOf(context).height * 1.0,
-              decoration: BoxDecoration(
-                color: FlutterFlowTheme.of(context).secondaryBackground,
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: Image.asset(
-                    'assets/images/Splashscreen_(1).jpg',
-                  ).image,
-                ),
-              ),
-            ),
-          ],
+        body: Image.asset(
+          'assets/images/Splashscreen_(1).jpg',
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
         ),
       ),
     );

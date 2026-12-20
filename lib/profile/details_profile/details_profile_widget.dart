@@ -72,7 +72,11 @@ class _DetailsProfileWidgetState extends State<DetailsProfileWidget> {
               size: 24.0,
             ),
             onPressed: () async {
-              context.pushNamed(ProfileWidget.routeName);
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.goNamed(ProfileWidget.routeName);
+              }
             },
           ),
           title: Text(

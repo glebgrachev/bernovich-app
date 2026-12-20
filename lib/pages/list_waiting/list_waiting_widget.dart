@@ -20,6 +20,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'list_waiting_model.dart';
+import '/shared/index.dart';
 export 'list_waiting_model.dart';
 
 class ListWaitingWidget extends StatefulWidget {
@@ -165,6 +166,9 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                   .future,
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -173,7 +177,7 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),
@@ -189,11 +193,17 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                       MediaQuery.sizeOf(context).height * 0.755,
                                   decoration: BoxDecoration(),
                                   child: FutureBuilder<List<CurrencyRatesRow>>(
-                                    future: CurrencyRatesTable().querySingleRow(
+                                    future: AppQueryCache.instance.getOrFetch('currency_rates_single', () => CurrencyRatesTable().querySingleRow(
                                       queryFn: (q) => q,
-                                    ),
+                                    )),
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
@@ -202,7 +212,7 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Color(0x00F9CAC6),
+                                                Color(0xFFCD8882),
                                               ),
                                             ),
                                           ),
@@ -240,6 +250,12 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                               .future,
                                           builder: (context, snapshot) {
                                             // Customize what your widget looks like when it's loading.
+                                            if (snapshot.hasError) {
+                                              return const AppErrorView();
+                                            }
+                                            if (snapshot.hasError) {
+                                              return const AppErrorView();
+                                            }
                                             if (!snapshot.hasData) {
                                               return Center(
                                                 child: SizedBox(
@@ -250,7 +266,7 @@ class _ListWaitingWidgetState extends State<ListWaitingWidget> {
                                                     valueColor:
                                                         AlwaysStoppedAnimation<
                                                             Color>(
-                                                      Color(0x00F9CAC6),
+                                                      Color(0xFFCD8882),
                                                     ),
                                                   ),
                                                 ),

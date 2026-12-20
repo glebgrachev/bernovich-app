@@ -60,23 +60,25 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
   }
 
   void _updateIcon() {
-    final isFontAwesome = widget.icon is FaIcon;
-    if (isFontAwesome) {
-      FaIcon icon = widget.icon as FaIcon;
+    final widgetIcon = widget.icon;
+    if (widgetIcon is FaIcon) {
       effectiveIcon = FaIcon(
-        icon.icon == null ? null : FaIconData(icon.icon!),
-        size: icon.size,
+        widgetIcon.icon == null ? null : FaIconData(widgetIcon.icon!),
+        size: widgetIcon.size,
       );
-      iconSize = icon.size;
-      iconColor = icon.color;
-    } else {
-      Icon icon = widget.icon as Icon;
+      iconSize = widgetIcon.size;
+      iconColor = widgetIcon.color;
+    } else if (widgetIcon is Icon) {
       effectiveIcon = Icon(
-        icon.icon,
-        size: icon.size,
+        widgetIcon.icon,
+        size: widgetIcon.size,
       );
-      iconSize = icon.size;
-      iconColor = icon.color;
+      iconSize = widgetIcon.size;
+      iconColor = widgetIcon.color;
+    } else {
+      effectiveIcon = widgetIcon;
+      iconSize = null;
+      iconColor = null;
     }
   }
 

@@ -115,7 +115,6 @@ class ParameterData {
 
 final parametersBuilderMap =
     <String, Future<ParameterData> Function(Map<String, dynamic>)>{
-  'Home_old': ParameterData.none(),
   'EndSignup': ParameterData.none(),
   'Loading': ParameterData.none(),
   'ResetPassword': ParameterData.none(),
@@ -198,22 +197,13 @@ final parametersBuilderMap =
           'orderType': getParameter<String>(data, 'orderType'),
         },
       ),
-  'MakingOrderCopy': ParameterData.none(),
   'SuccessPro': (data) async => ParameterData(
         allParams: {
           'orderID': getParameter<int>(data, 'orderID'),
         },
       ),
   'SelectPromo': ParameterData.none(),
-  'DetailsOrderCopy': (data) async => ParameterData(
-        allParams: <String, dynamic>{},
-      ),
-  'DetailsOrderCopy2': (data) async => ParameterData(
-        allParams: <String, dynamic>{},
-      ),
-  'List_products_api': ParameterData.none(),
   'QRcode': ParameterData.none(),
-  'ListOrdersCopy': ParameterData.none(),
   'Settings': ParameterData.none(),
   'List_products_increasing': (data) async => ParameterData(
         allParams: {
@@ -223,17 +213,7 @@ final parametersBuilderMap =
         },
       ),
   'Home': ParameterData.none(),
-  'CartCopy': (data) async => ParameterData(
-        allParams: {
-          'isFavorite': getParameter<bool>(data, 'isFavorite'),
-        },
-      ),
   'SelectPromoNew': ParameterData.none(),
-  'CartCopy2': (data) async => ParameterData(
-        allParams: {
-          'isFavorite': getParameter<bool>(data, 'isFavorite'),
-        },
-      ),
   'List_products_banners': (data) async => ParameterData(
         allParams: {
           'subcategoryID': getParameter<int>(data, 'subcategoryID'),
@@ -250,7 +230,6 @@ final parametersBuilderMap =
         },
       ),
   'Cart_gift': ParameterData.none(),
-  'Cart_gift_Old': ParameterData.none(),
   'DetailsDelivery': (data) async => ParameterData(
         allParams: {
           'statusUrl': getParameter<String>(data, 'statusUrl'),
@@ -268,20 +247,7 @@ final parametersBuilderMap =
           'orderID': getParameter<int>(data, 'orderID'),
         },
       ),
-  'DetailsProductOld': (data) async => ParameterData(
-        allParams: {
-          'productID': getParameter<int>(data, 'productID'),
-        },
-      ),
   'ListNotifications': ParameterData.none(),
-  'Cart_giftCopy': ParameterData.none(),
-  'PaymentYouKassaCopy': (data) async => ParameterData(
-        allParams: {
-          'paymentUrl': getParameter<String>(data, 'paymentUrl'),
-          'orderID': getParameter<int>(data, 'orderID'),
-          'orderType': getParameter<String>(data, 'orderType'),
-        },
-      ),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

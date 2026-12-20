@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'success_pro_model.dart';
+import '/shared/index.dart';
 export 'success_pro_model.dart';
 
 class SuccessProWidget extends StatefulWidget {
@@ -73,6 +74,9 @@ class _SuccessProWidgetState extends State<SuccessProWidget> {
                 ),
                 builder: (context, snapshot) {
                   // Customize what your widget looks like when it's loading.
+                  if (snapshot.hasError) {
+                    return const AppErrorView();
+                  }
                   if (!snapshot.hasData) {
                     return Center(
                       child: SizedBox(
@@ -80,20 +84,12 @@ class _SuccessProWidgetState extends State<SuccessProWidget> {
                         height: 10.0,
                         child: CircularProgressIndicator(
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0x00F9CAC6),
+                            Color(0xFFCD8882),
                           ),
                         ),
                       ),
                     );
                   }
-                  List<OrdersWithDataRow> columnOrdersWithDataRowList =
-                      snapshot.data!;
-
-                  final columnOrdersWithDataRow =
-                      columnOrdersWithDataRowList.isNotEmpty
-                          ? columnOrdersWithDataRowList.first
-                          : null;
-
                   return Column(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'info_bonuses_program_model.dart';
+import '/shared/index.dart';
 export 'info_bonuses_program_model.dart';
 
 class InfoBonusesProgramWidget extends StatefulWidget {
@@ -42,11 +43,14 @@ class _InfoBonusesProgramWidgetState extends State<InfoBonusesProgramWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 1.0),
       child: FutureBuilder<List<AboutServiceRow>>(
-        future: AboutServiceTable().querySingleRow(
+        future: AppQueryCache.instance.getOrFetch('about_service_single', () => AboutServiceTable().querySingleRow(
           queryFn: (q) => q,
-        ),
+        )),
         builder: (context, snapshot) {
           // Customize what your widget looks like when it's loading.
+          if (snapshot.hasError) {
+            return const AppErrorView();
+          }
           if (!snapshot.hasData) {
             return Center(
               child: SizedBox(
@@ -54,7 +58,7 @@ class _InfoBonusesProgramWidgetState extends State<InfoBonusesProgramWidget> {
                 height: 10.0,
                 child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    Color(0x00F9CAC6),
+                    Color(0xFFCD8882),
                   ),
                 ),
               ),

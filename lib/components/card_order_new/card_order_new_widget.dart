@@ -2,6 +2,7 @@ import '/backend/supabase/supabase.dart';
 import '/components/chip_order_status/chip_order_status_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/shared/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'card_order_new_model.dart';
@@ -164,14 +165,12 @@ class _CardOrderNewWidgetState extends State<CardOrderNewWidget> {
                                   .primaryBackground,
                               borderRadius: BorderRadius.circular(1.0),
                             ),
-                            child: ClipRRect(
+                            child: AppNetworkImage(
+                              imageUrl: imagesListItem,
+                              width: 80.0,
+                              height: 80.0,
+                              fit: BoxFit.cover,
                               borderRadius: BorderRadius.circular(1.0),
-                              child: Image.network(
-                                imagesListItem,
-                                width: 80.0,
-                                height: 80.0,
-                                fit: BoxFit.cover,
-                              ),
                             ),
                           );
                         })

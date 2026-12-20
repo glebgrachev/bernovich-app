@@ -15,6 +15,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'edit_recipient_model.dart';
+import '/shared/index.dart';
 export 'edit_recipient_model.dart';
 
 class EditRecipientWidget extends StatefulWidget {
@@ -125,6 +126,9 @@ class _EditRecipientWidgetState extends State<EditRecipientWidget> {
               ),
               builder: (context, snapshot) {
                 // Customize what your widget looks like when it's loading.
+                if (snapshot.hasError) {
+                  return const AppErrorView();
+                }
                 if (!snapshot.hasData) {
                   return Center(
                     child: SizedBox(
@@ -132,7 +136,7 @@ class _EditRecipientWidgetState extends State<EditRecipientWidget> {
                       height: 10.0,
                       child: CircularProgressIndicator(
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          Color(0x00F9CAC6),
+                          Color(0xFFCD8882),
                         ),
                       ),
                     ),
@@ -145,7 +149,6 @@ class _EditRecipientWidgetState extends State<EditRecipientWidget> {
                     : null;
 
                 return Container(
-                  height: MediaQuery.sizeOf(context).height * 0.89,
                   decoration: BoxDecoration(),
                   child: Padding(
                     padding:
@@ -154,9 +157,10 @@ class _EditRecipientWidgetState extends State<EditRecipientWidget> {
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(),
-                          child: SingleChildScrollView(
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(),
+                            child: SingleChildScrollView(
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
                               children: [
@@ -1058,6 +1062,7 @@ class _EditRecipientWidgetState extends State<EditRecipientWidget> {
                               ].addToEnd(SizedBox(height: 96.0)),
                             ),
                           ),
+                        ),
                         ),
                         Align(
                           alignment: AlignmentDirectional(0.0, 1.0),

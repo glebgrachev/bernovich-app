@@ -22,6 +22,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:webviewx_plus/webviewx_plus.dart';
 import 'search_model.dart';
+import '/shared/index.dart';
 export 'search_model.dart';
 
 class SearchWidget extends StatefulWidget {
@@ -353,6 +354,9 @@ class _SearchWidgetState extends State<SearchWidget> {
                             .future,
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
+                          if (snapshot.hasError) {
+                            return const AppErrorView();
+                          }
                           if (!snapshot.hasData) {
                             return Center(
                               child: SizedBox(
@@ -360,7 +364,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                 height: 10.0,
                                 child: CircularProgressIndicator(
                                   valueColor: AlwaysStoppedAnimation<Color>(
-                                    Color(0x00F9CAC6),
+                                    Color(0xFFCD8882),
                                   ),
                                 ),
                               ),
@@ -377,11 +381,14 @@ class _SearchWidgetState extends State<SearchWidget> {
                                   .secondaryBackground,
                             ),
                             child: FutureBuilder<List<CurrencyRatesRow>>(
-                              future: CurrencyRatesTable().querySingleRow(
+                              future: AppQueryCache.instance.getOrFetch('currency_rates_single', () => CurrencyRatesTable().querySingleRow(
                                 queryFn: (q) => q,
-                              ),
+                              )),
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return const AppErrorView();
+                                }
                                 if (!snapshot.hasData) {
                                   return Center(
                                     child: SizedBox(
@@ -390,7 +397,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                       child: CircularProgressIndicator(
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Color(0x00F9CAC6),
+                                          Color(0xFFCD8882),
                                         ),
                                       ),
                                     ),
@@ -409,17 +416,26 @@ class _SearchWidgetState extends State<SearchWidget> {
                                   decoration: BoxDecoration(),
                                   child: FutureBuilder<
                                       List<ProductsWithDetailsRow>>(
-                                    future:
-                                        ProductsWithDetailsTable().queryRows(
-                                      queryFn: (q) => q
-                                          .eqOrNull(
-                                            'status',
-                                            ProductStatus.active.name,
-                                          )
-                                          .order('sort_order', ascending: true),
+                                    future: AppQueryCache.instance.getOrFetch(
+                                      'products_active_sort_order',
+                                      () => ProductsWithDetailsTable().queryRows(
+                                        queryFn: (q) => q
+                                            .eqOrNull(
+                                              'status',
+                                              ProductStatus.active.name,
+                                            )
+                                            .order('sort_order', ascending: true),
+                                      ),
+                                      ttl: const Duration(minutes: 2),
                                     ),
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
+                                      if (snapshot.hasError) {
+                                        return const AppErrorView();
+                                      }
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
@@ -428,7 +444,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
-                                                Color(0x00F9CAC6),
+                                                Color(0xFFCD8882),
                                               ),
                                             ),
                                           ),

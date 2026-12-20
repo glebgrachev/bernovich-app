@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dropdown_country_model.dart';
+import '/shared/index.dart';
 export 'dropdown_country_model.dart';
 
 class DropdownCountryWidget extends StatefulWidget {
@@ -116,11 +117,14 @@ class _DropdownCountryWidgetState extends State<DropdownCountryWidget> {
               ),
             ),
             FutureBuilder<List<CountriesRow>>(
-              future: CountriesTable().queryRows(
+              future: AppQueryCache.instance.getOrFetch('countries_all', () => CountriesTable().queryRows(
                 queryFn: (q) => q.order('id', ascending: true),
-              ),
+              )),
               builder: (context, snapshot) {
                 // Customize what your widget looks like when it's loading.
+                if (snapshot.hasError) {
+                  return const AppErrorView();
+                }
                 if (!snapshot.hasData) {
                   return Center(
                     child: SizedBox(
@@ -128,7 +132,7 @@ class _DropdownCountryWidgetState extends State<DropdownCountryWidget> {
                       height: 10.0,
                       child: CircularProgressIndicator(
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          Color(0x00F9CAC6),
+                          Color(0xFFCD8882),
                         ),
                       ),
                     ),
