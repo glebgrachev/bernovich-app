@@ -157,7 +157,7 @@ class _SuccessProWidgetState extends State<SuccessProWidget> {
                                     alignment: AlignmentDirectional(0.0, 0.0),
                                     child: FFButtonWidget(
                                       onPressed: () async {
-                                        context.pushNamed(HomeWidget.routeName);
+                                        context.goNamed(HomeWidget.routeName);
                                       },
                                       text: 'ВЕРНУТЬСЯ В КАТАЛОГ',
                                       options: FFButtonOptions(

@@ -79,7 +79,7 @@ class _CategoriesWidgetState extends State<CategoriesWidget> {
       }
       await actions.lockOrientation();
       _model.currentVersion = await actions.getCurrentVersion();
-      if (_model.currentVersion != getRemoteConfigString('latestVersion')) {
+      if (AppVersionChecker.shouldPromptUpdate(_model.currentVersion, getRemoteConfigString('latestVersion'))) {
         if (isAndroid) {
           await showModalBottomSheet(
             isScrollControlled: true,

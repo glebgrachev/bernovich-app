@@ -17,6 +17,10 @@ import 'flutter_flow/internationalization.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache
+    ..maximumSize = 80
+    ..maximumSizeBytes = 50 << 20;
+  await actions.lockOrientation();
   GoRouter.optionURLReflectsImperativeAPIs = true;
   usePathUrlStrategy();
 
@@ -30,7 +34,10 @@ void main() async {
   await initializeFirebaseRemoteConfig();
 
   // Start final custom actions code
-  await actions.updateSupabaseToken();
+  await actions.updateSupabaseToken().timeout(
+        const Duration(seconds: 12),
+        onTimeout: () => debugPrint('updateSupabaseToken timed out on startup'),
+      );
   // End final custom actions code
 
   runApp(ChangeNotifierProvider(

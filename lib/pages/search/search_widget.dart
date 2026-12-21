@@ -89,7 +89,7 @@ class _SearchWidgetState extends State<SearchWidget> {
         return;
       }
       _model.currentVersion = await actions.getCurrentVersion();
-      if (_model.currentVersion != getRemoteConfigString('latestVersion')) {
+      if (AppVersionChecker.shouldPromptUpdate(_model.currentVersion, getRemoteConfigString('latestVersion'))) {
         if (isAndroid) {
           await showModalBottomSheet(
             isScrollControlled: true,

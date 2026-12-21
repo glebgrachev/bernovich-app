@@ -2737,7 +2737,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                                                 )!;
                                                                                 safeSetState(() {});
 
-                                                                                context.pushNamed(
+                                                                                context.goNamed(
                                                                                   PaymentBepaidWidget.routeName,
                                                                                   queryParameters: {
                                                                                     'urlPayment': serializeParam(
@@ -2834,7 +2834,7 @@ class _MakingOrderWidgetState extends State<MakingOrderWidget> {
                                                               safeSetState(
                                                                   () {});
 
-                                                              context.pushNamed(
+                                                              context.goNamed(
                                                                 SuccessOrderCashWidget
                                                                     .routeName,
                                                                 queryParameters:

@@ -2732,7 +2732,7 @@ class _MakingOrderOnlinepaymentWidgetState
                                                                                 ),
                                                                               );
 
-                                                                              context.pushNamed(
+                                                                              context.goNamed(
                                                                                 PaymentYouKassaWidget.routeName,
                                                                                 queryParameters: {
                                                                                   'paymentUrl': serializeParam(
@@ -2820,7 +2820,7 @@ class _MakingOrderOnlinepaymentWidgetState
                                                                               )!;
                                                                               safeSetState(() {});
 
-                                                                              context.pushNamed(
+                                                                              context.goNamed(
                                                                                 PaymentBepaidWidget.routeName,
                                                                                 queryParameters: {
                                                                                   'urlPayment': serializeParam(

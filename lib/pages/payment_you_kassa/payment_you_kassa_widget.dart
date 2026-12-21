@@ -89,7 +89,7 @@ class _PaymentYouKassaWidgetState extends State<PaymentYouKassaWidget> {
               FFAppState().giftCartItems = [];
               safeSetState(() {});
               if (widget.orderType == OrderType.product.name) {
-                context.pushNamed(
+                context.goNamed(
                   SuccessOrderWidget.routeName,
                   queryParameters: {
                     'orderID': serializeParam(
@@ -99,26 +99,45 @@ class _PaymentYouKassaWidgetState extends State<PaymentYouKassaWidget> {
                   }.withoutNulls,
                 );
               } else {
-                await currentUserReference!.update(createUsersRecordData(
+                final nextProEnds = functions.getProEnd();
+                final nextProPromo = functions.generateProPromoCode();
+                bool supaUpdated = false;
+                try {
+                  final updatedRows = await UsersTable().update(
+                    data: {
+                      'pro': true,
+                      'pro_ends': supaSerialize<DateTime>(nextProEnds),
+                      'pro_promocode': nextProPromo,
+                    },
+                    matchingRows: (rows) => rows.eqOrNull(
+                      'firebase_uid',
+                      currentUserUid,
+                    ),
+                    returnRows: true,
+                  );
+                  supaUpdated = updatedRows.isNotEmpty;
+                } catch (e) {
+                  debugPrint('PRO activation Supabase error: $e');
+                }
+                if (!supaUpdated) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Не удалось активировать PRO-подписку. Обратитесь в поддержку.',
+                        ),
+                      ),
+                    );
+                  }
+                  return;
+                }
+                await currentUserReference?.update(createUsersRecordData(
                   pro: true,
-                  proEnds: functions.getProEnd(),
-                  proPromocode: functions.generateProPromoCode(),
+                  proEnds: nextProEnds,
+                  proPromocode: nextProPromo,
                 ));
-                await UsersTable().update(
-                  data: {
-                    'pro': true,
-                    'pro_ends':
-                        supaSerialize<DateTime>(currentUserDocument?.proEnds),
-                    'pro_promocode':
-                        valueOrDefault(currentUserDocument?.proPromocode, ''),
-                  },
-                  matchingRows: (rows) => rows.eqOrNull(
-                    'firebase_uid',
-                    currentUserUid,
-                  ),
-                );
 
-                context.pushNamed(
+                context.goNamed(
                   SuccessProWidget.routeName,
                   queryParameters: {
                     'orderID': serializeParam(
@@ -259,7 +278,7 @@ class _PaymentYouKassaWidgetState extends State<PaymentYouKassaWidget> {
                                 },
                               ).then((value) => safeSetState(() {}));
 
-                              context.pushNamed(HomeWidget.routeName);
+                              context.goNamed(HomeWidget.routeName);
                             },
                           ),
                         ),

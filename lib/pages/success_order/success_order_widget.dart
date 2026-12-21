@@ -313,7 +313,7 @@ class _SuccessOrderWidgetState extends State<SuccessOrderWidget> {
                                     alignment: AlignmentDirectional(0.0, 0.0),
                                     child: FFButtonWidget(
                                       onPressed: () async {
-                                        context.pushNamed(HomeWidget.routeName);
+                                        context.goNamed(HomeWidget.routeName);
                                       },
                                       text: 'ГОТОВО, ВЕРНУТЬСЯ В КАТАЛОГ',
                                       options: FFButtonOptions(

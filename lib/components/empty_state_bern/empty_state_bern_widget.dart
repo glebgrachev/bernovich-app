@@ -88,7 +88,7 @@ class _EmptyStateBernWidgetState extends State<EmptyStateBernWidget> {
                                 .bodySmall
                                 .fontStyle,
                           ),
-                          color: FlutterFlowTheme.of(context).secondaryText,
+                          color: FlutterFlowTheme.of(context).primaryText,
                           letterSpacing: 0.0,
                           fontWeight:
                               FlutterFlowTheme.of(context).bodySmall.fontWeight,

@@ -72,7 +72,7 @@ class _NavBarWidgetState extends State<NavBarWidget> {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         if (widget.index != 1) {
-                          context.pushNamed(
+                          context.goNamed(
                             HomeWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(
@@ -133,7 +133,7 @@ class _NavBarWidgetState extends State<NavBarWidget> {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         if (widget.index != 2) {
-                          context.pushNamed(
+                          context.goNamed(
                             SearchWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(
@@ -194,7 +194,7 @@ class _NavBarWidgetState extends State<NavBarWidget> {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         if (widget.index != 3) {
-                          context.pushNamed(
+                          context.goNamed(
                             CategoriesWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(
@@ -255,7 +255,7 @@ class _NavBarWidgetState extends State<NavBarWidget> {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         if (widget.index != 4) {
-                          context.pushNamed(
+                          context.goNamed(
                             CartGiftWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(
@@ -445,7 +445,7 @@ class _NavBarWidgetState extends State<NavBarWidget> {
                       highlightColor: Colors.transparent,
                       onTap: () async {
                         if (widget.index != 5) {
-                          context.pushNamed(
+                          context.goNamed(
                             ProfileWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(

@@ -87,7 +87,7 @@ class _EmptyStateSimpleWidgetState extends State<EmptyStateSimpleWidget> {
                 style: FlutterFlowTheme.of(context).labelMedium.override(
                       fontFamily:
                           FlutterFlowTheme.of(context).labelMediumFamily,
-                      color: FlutterFlowTheme.of(context).secondaryText,
+                      color: FlutterFlowTheme.of(context).primaryText,
                       letterSpacing: 0.0,
                       useGoogleFonts:
                           !FlutterFlowTheme.of(context).labelMediumIsCustom,

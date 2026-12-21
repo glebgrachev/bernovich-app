@@ -13,7 +13,10 @@ import 'package:flutter/material.dart' hide RepeatMode;
 
 import 'package:flutter/services.dart';
 
+bool _orientationLocked = false;
+
 Future lockOrientation() async {
+  if (_orientationLocked) return;
+  _orientationLocked = true;
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // Add your function code here!
 }
